@@ -3,7 +3,6 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:background="@color/black1_in_app"
     android:layout_height="wrap_content"
     android:padding="@dimen/_8sdp">
 
@@ -19,7 +18,7 @@
         app:layout_constraintTop_toTopOf="parent"
         tools:srcCompat="@tools:sample/avatars" />
 
-    <com.screenguard.privacy.screenfilter.custome_view.EllipsizeTextView
+    <com.romanticstickers.love.stickers.wasticker.couple.custome_view.EllipsizeTextView
         android:id="@+id/tv_language"
         android:layout_width="0dp"
         android:layout_height="0dp"
@@ -27,7 +26,6 @@
         android:text="@string/language"
         android:gravity="center_vertical"
         android:layout_marginStart="8dp"
-        android:textColor="@color/white"
         android:textSize="13sp"
         app:layout_constraintBottom_toBottomOf="@id/rb_language"
         app:layout_constraintEnd_toStartOf="@+id/rb_language"

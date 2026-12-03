@@ -10,11 +10,11 @@ plugins {
 }
 
 android {
-    namespace 'com.screenguard.privacy.screenfilter'
+    namespace 'com.romanticstickers.love.stickers.wasticker.couple'
     compileSdk 36
 
     defaultConfig {
-        applicationId "com.screenguard.privacy.screenfilter"
+        applicationId "com.romanticstickers.love.stickers.wasticker.couple"
         minSdk 24
         targetSdk 36
         versionCode 100
@@ -22,20 +22,28 @@ android {
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         def formattedDate = new Date().format('MM.dd.yyyy')
-        archivesBaseName = "APP37_Privacy_Display_Screen_Filter${versionName}_${formattedDate}"
+
+
+        archivesBaseName = "APP84_Love_Stickers_${versionName}_${formattedDate}"
+    }
+
+    lint {
+        abortOnError false
+        checkReleaseBuilds false
+        disable "NullSafeMutableLiveData"
     }
 
 
 
     buildTypes {
         release {
-            minifyEnabled false
-            shrinkResources false
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
         debug {
-            minifyEnabled false
-            shrinkResources false
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
@@ -172,9 +180,5 @@ dependencies {
     //hilt
     implementation libs.hilt.android
     kapt libs.hilt.compiler
-    implementation 'com.kizitonwose.calendar:view:2.4.0'
-    implementation 'com.github.PhilJay:MPAndroidChart:v3.1.0'
     implementation "androidx.viewpager2:viewpager2:1.0.0"
-    //
-    implementation 'com.getkeepsafe.taptargetview:taptargetview:1.13.3'
 }

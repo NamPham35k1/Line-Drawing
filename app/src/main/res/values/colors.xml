@@ -105,11 +105,25 @@
     <color name="bg_activity">#F5F5F5</color>
     <color name="test">#B2FAA21F</color>
     <color name="text_nav_unselected">#575757</color>
-    <color name="orange_in_app">#F56600</color>
+    <color name="orange_in_app">#F92060</color>
     <color name="orange_gradient_start">#FFB628</color>
     <color name="orange_gradient_end">#EE4700</color>
-    <color name="orange_main">#FF7700</color>
+    <color name="orange_main">#FA4B7F</color>
     <color name="color_444444">#444444</color>
     <color name="color_item_dark">#1F1F1F</color>
+
+    <!-- Love Stickers Design Tokens -->
+    <color name="love_pink_start">#FA4B7F</color>
+    <color name="love_pink_end">#F92060</color>
+    <color name="love_pink_tint_start">#0FFA4B7F</color>
+    <color name="love_pink_tint_end">#0FF92060</color>
+    <color name="love_text_primary">#141414</color>
+    <color name="love_text_secondary">#767676</color>
+    <color name="love_text_version">#575757</color>
+    <color name="love_nav_unselected">#A5A5A5</color>
+    <color name="love_whatsapp_green">#4EC95C</color>
+    <color name="love_telegram_blue">#2BADEF</color>
+    <color name="love_bg_fallback">#FFF5F8</color>
+    <color name="love_nav_shadow">#1AF52516</color>
 
 </resources>

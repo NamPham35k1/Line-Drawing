@@ -1,4 +1,4 @@
-package com.screenguard.privacy.screenfilter
+package com.romanticstickers.love.stickers.wasticker.couple
 
 import org.junit.Test
 

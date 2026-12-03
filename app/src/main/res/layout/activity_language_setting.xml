@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/black1_in_app">
+   >
 
     <LinearLayout
         android:id="@+id/linear_language"
@@ -31,7 +31,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <com.screenguard.privacy.screenfilter.custome_view.MovableText
+            <com.romanticstickers.love.stickers.wasticker.couple.custome_view.MovableText
                 android:id="@+id/tvHeader"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"

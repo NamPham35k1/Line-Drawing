@@ -6,7 +6,7 @@
     android:background="@drawable/bg_white_r16"
     android:gravity="center"
     android:orientation="vertical"
-    >
+    android:paddingBottom="8dp">
 
     <FrameLayout
         android:id="@+id/frAds"
@@ -15,73 +15,74 @@
 
     <com.google.android.material.imageview.ShapeableImageView
         android:layout_width="40dp"
-        android:layout_height="3dp"
-        android:layout_marginTop="8dp"
+        android:layout_height="4dp"
         android:layout_gravity="center_horizontal"
-        android:background="@color/light_blue_in_app"
+        android:layout_marginTop="10dp"
+        android:background="@color/neutral_300"
         app:shapeAppearanceOverlay="@style/RoundedImageView" />
 
     <TextView
-        android:paddingTop="20dp"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:fontFamily="@font/lato_medium"
+        android:fontFamily="@font/poppins_semi_bold"
         android:gravity="start"
         android:paddingHorizontal="16dp"
+        android:paddingTop="16dp"
         android:text="@string/permission"
+        android:textColor="@color/love_text_primary"
         android:textSize="18sp" />
 
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
-        android:fontFamily="@font/lato_medium"
+        android:layout_marginTop="4dp"
+        android:fontFamily="@font/poppins_regular"
         android:gravity="start"
-        android:autoSizeMaxTextSize="14sp"
-        android:autoSizeMinTextSize="10sp"
-        android:autoSizeStepGranularity="1sp"
         android:text="@string/this_app_needs_permissions_below_to_work_properly"
-        android:textColor="@color/neutral_500"
-        android:textSize="14sp" />
+        android:textColor="@color/love_text_secondary"
+        android:textSize="13sp" />
 
     <androidx.core.widget.NestedScrollView
         android:layout_width="match_parent"
-        android:layout_marginTop="16dp"
-        android:layout_height="300dp">
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp">
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:paddingBottom="10dp"
-            android:orientation="vertical">
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingBottom="12dp">
 
             <ImageView
                 android:id="@+id/imageView6"
                 android:layout_width="match_parent"
-                android:layout_height="150dp"
+                android:layout_height="130dp"
+                android:contentDescription="@null"
                 android:visibility="visible"
                 app:srcCompat="@drawable/permission" />
 
             <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/rowStorage"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
                 android:layout_marginTop="8dp"
-                android:background="@drawable/bg_button_bts"
+                android:background="@drawable/bg_white_r16"
                 android:elevation="2dp"
-                android:paddingHorizontal="@dimen/_15sdp"
+                android:paddingHorizontal="16dp"
                 android:paddingVertical="10dp">
 
                 <TextView
                     android:id="@+id/textView2"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_alignParentStart="true"
-                    android:fontFamily="@font/poppins_semi_bold"
-                    android:paddingTop="4dp"
-                    android:text="@string/overlay"
+                    android:fontFamily="@font/poppins_medium"
+                    android:text="@string/storage_permission"
+                    android:textColor="@color/love_text_primary"
                     android:textSize="14sp"
                     app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/swOverlay"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
@@ -89,12 +90,9 @@
                     android:id="@+id/swOverlay"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_alignParentTop="true"
-                    android:layout_alignParentEnd="true"
-                    android:layout_alignParentBottom="true"
                     android:checked="false"
-                    android:scaleX="0.7"
-                    android:scaleY="0.7"
+                    android:scaleX="0.75"
+                    android:scaleY="0.75"
                     android:thumb="@drawable/custom_thumb"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -103,25 +101,26 @@
             </androidx.constraintlayout.widget.ConstraintLayout>
 
             <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/rowNotification"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="8dp"
-                android:background="@drawable/bg_button_bts"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_white_r16"
                 android:elevation="2dp"
-                android:paddingHorizontal="@dimen/_15sdp"
+                android:paddingHorizontal="16dp"
                 android:paddingVertical="10dp">
 
                 <TextView
                     android:id="@+id/textView5"
-                    android:layout_width="wrap_content"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_alignParentStart="true"
-                    android:fontFamily="@font/poppins_semi_bold"
-                    android:paddingTop="4dp"
+                    android:fontFamily="@font/poppins_medium"
                     android:text="@string/notification"
+                    android:textColor="@color/love_text_primary"
                     android:textSize="14sp"
                     app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/swNotification"
                     app:layout_constraintStart_toStartOf="parent"
                     app:layout_constraintTop_toTopOf="parent" />
 
@@ -129,12 +128,9 @@
                     android:id="@+id/swNotification"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_alignParentTop="true"
-                    android:layout_alignParentEnd="true"
-                    android:layout_alignParentBottom="true"
                     android:checked="false"
-                    android:scaleX="0.7"
-                    android:scaleY="0.7"
+                    android:scaleX="0.75"
+                    android:scaleY="0.75"
                     android:thumb="@drawable/custom_thumb"
                     app:layout_constraintBottom_toBottomOf="parent"
                     app:layout_constraintEnd_toEndOf="parent"
@@ -142,23 +138,19 @@
                     app:track="@drawable/custom_track" />
             </androidx.constraintlayout.widget.ConstraintLayout>
 
-
-
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
 
     <TextView
         android:id="@+id/tv_continue"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="4dp"
+        android:layout_height="48dp"
         android:layout_marginHorizontal="16dp"
-        android:background="@drawable/bg_button_blue"
+        android:layout_marginTop="4dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_love_btn_pink"
         android:fontFamily="@font/poppins_semi_bold"
         android:gravity="center"
-        android:layout_marginBottom="10dp"
-        android:foreground="@drawable/rippleeffect_64"
-        android:paddingVertical="14dp"
         android:text="@string/_continue"
         android:textColor="@color/white"
         android:textSize="16sp" />

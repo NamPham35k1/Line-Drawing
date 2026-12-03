@@ -5,7 +5,7 @@
     android:layout_height="match_parent"
     android:background="@drawable/bg_dark">
 
-    <com.screenguard.privacy.screenfilter.custome_view.MovableText
+    <com.romanticstickers.love.stickers.wasticker.couple.custome_view.MovableText
         android:id="@+id/tvAppName"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
@@ -38,7 +38,7 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
 
-    <com.screenguard.privacy.screenfilter.utils.SlideToggleView
+    <com.romanticstickers.love.stickers.wasticker.couple.utils.SlideToggleView
         android:id="@+id/slideToggle"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"

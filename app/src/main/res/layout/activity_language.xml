@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/black1_in_app">
+    >
 
 
 
@@ -37,7 +37,7 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent" />
 
-            <com.screenguard.privacy.screenfilter.custome_view.EllipsizeTextView
+            <com.romanticstickers.love.stickers.wasticker.couple.custome_view.EllipsizeTextView
                 android:id="@+id/tvHeader"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
@@ -119,53 +119,6 @@
         </RelativeLayout>
 
     </LinearLayout>
-
-    <RelativeLayout
-        android:id="@+id/ll_apply_language"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:background="@color/black1_in_app"
-        android:orientation="vertical"
-
-        android:visibility="gone"
-        app:layout_constraintBottom_toTopOf="@+id/rl_lg"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <TextView
-            android:id="@+id/tv_title_apply"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_alignParentTop="true"
-            android:layout_marginTop="65dp"
-            android:fontFamily="@font/inter_24pt_semibold"
-            android:gravity="center"
-            android:text="@string/title_apply_lfo"
-            android:textSize="@dimen/_16ssp" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_centerInParent="true"
-            android:orientation="vertical">
-
-            <ImageView
-                android:layout_width="220dp"
-                android:layout_height="@dimen/_180sdp"
-                android:layout_gravity="center"
-                android:src="@drawable/img_apply" />
-
-            <TextView
-                android:id="@+id/tv_content_apply"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/_10sdp"
-                android:fontFamily="@font/inter_24pt_medium"
-                android:gravity="center"
-                android:paddingHorizontal="20dp"
-                android:text="@string/apply_lfo"
-                android:textSize="16sp" />
-        </LinearLayout>
-    </RelativeLayout>
     <RelativeLayout
         android:id="@+id/rl_lg"
         android:layout_width="wrap_content"

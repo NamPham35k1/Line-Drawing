@@ -25,5 +25,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "BaseCodeNam"
+rootProject.name = "APP84_Love_Stickers"
 include ':app'

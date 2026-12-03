@@ -1,0 +1,115 @@
+package com.romanticstickers.love.stickers.wasticker.couple.ui.feature.main
+
+import android.content.Intent
+import android.widget.ImageView
+import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
+import androidx.navigation.NavController
+import androidx.navigation.NavOptions
+import androidx.navigation.fragment.NavHostFragment
+import com.romanticstickers.love.stickers.wasticker.couple.base.BaseActivity
+import com.romanticstickers.love.stickers.wasticker.couple.custome_view.LoveGradientTextView
+import com.romanticstickers.love.stickers.wasticker.couple.R
+import com.romanticstickers.love.stickers.wasticker.couple.databinding.ActivityMainBinding
+import dagger.hilt.android.AndroidEntryPoint
+
+@AndroidEntryPoint
+class MainActivity : BaseActivity<MainActivityVM, ActivityMainBinding>() {
+
+    private lateinit var navController: NavController
+    private var currentDestinationId: Int = R.id.homeFragment
+
+    override fun createViewModel(): Class<MainActivityVM> = MainActivityVM::class.java
+    override fun getViewDataBinding(): ActivityMainBinding = ActivityMainBinding.inflate(layoutInflater)
+
+    override fun initView() {
+        val navHostFragment =
+            supportFragmentManager.findFragmentById(R.id.fragment_container) as NavHostFragment
+        navController = navHostFragment.navController
+
+        binding.tabIllustration.setOnClickListener { navigateToTab(R.id.homeFragment) }
+        binding.tabPicture.setOnClickListener { navigateToTab(R.id.compareFragment) }
+        binding.tabFavorite.setOnClickListener { navigateToTab(R.id.toolFragment) }
+        binding.tabSettings.setOnClickListener { navigateToTab(R.id.settingsFragment) }
+
+        navController.addOnDestinationChangedListener { _, destination, _ ->
+            currentDestinationId = destination.id
+            updateBottomNavSelection(destination.id)
+        }
+
+        updateBottomNavSelection(navController.currentDestination?.id ?: R.id.homeFragment)
+    }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        if (intent.getBooleanExtra(EXTRA_SELECT_HOME, false)) {
+            navigateToTab(R.id.homeFragment)
+        }
+    }
+
+    override fun bindViewModel() {
+    }
+
+    private fun navigateToTab(destinationId: Int) {
+        if (currentDestinationId == destinationId) return
+        val navOptions = NavOptions.Builder()
+            .setLaunchSingleTop(true)
+            .setRestoreState(true)
+            .setPopUpTo(navController.graph.startDestinationId, inclusive = false, saveState = true)
+            .build()
+        navController.navigate(destinationId, null, navOptions)
+    }
+
+    private fun updateBottomNavSelection(destinationId: Int) {
+        val fontSelected = ResourcesCompat.getFont(this, R.font.poppins_semi_bold)
+        val fontUnselected = ResourcesCompat.getFont(this, R.font.poppins_regular)
+        val colorSelected = ContextCompat.getColor(this, R.color.love_pink_start)
+        val colorUnselected = ContextCompat.getColor(this, R.color.love_nav_unselected)
+
+        fun applyTab(
+            isSelected: Boolean,
+            iconView: ImageView,
+            labelView: LoveGradientTextView,
+            onIcon: Int,
+            offIcon: Int
+        ) {
+            iconView.setImageResource(if (isSelected) onIcon else offIcon)
+            labelView.typeface = if (isSelected) fontSelected else fontUnselected
+            labelView.setTextColor(if (isSelected) colorSelected else colorUnselected)
+            labelView.gradientEnabled = isSelected
+        }
+
+        applyTab(
+            destinationId == R.id.homeFragment,
+            binding.ivNavIllustration,
+            binding.tvNavIllustration,
+            R.drawable.ic_nav_illustration_on,
+            R.drawable.ic_nav_illustration_off
+        )
+        applyTab(
+            destinationId == R.id.compareFragment,
+            binding.ivNavPicture,
+            binding.tvNavPicture,
+            R.drawable.ic_nav_picture_on,
+            R.drawable.ic_nav_picture_off
+        )
+        applyTab(
+            destinationId == R.id.toolFragment,
+            binding.ivNavFavorite,
+            binding.tvNavFavorite,
+            R.drawable.ic_nav_favorite_on,
+            R.drawable.ic_nav_favorite_off
+        )
+        applyTab(
+            destinationId == R.id.settingsFragment,
+            binding.ivNavSettings,
+            binding.tvNavSettings,
+            R.drawable.ic_nav_settings_on,
+            R.drawable.ic_nav_settings_off
+        )
+    }
+
+    companion object {
+        const val EXTRA_SELECT_HOME = "extra_select_home"
+    }
+}

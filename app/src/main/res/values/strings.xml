@@ -1,5 +1,5 @@
-<resources>
-    <string name="app_name" translatable="false">Screen Guard: Privacy Filter</string>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="app_name" translatable="false">Couple Vibes: Love Stickers</string>
     <string name="empty" translatable="false" />
 
     <string name="Go_to_setting">Go to setting</string>
@@ -94,4 +94,30 @@
     <string name="opacity">Opacity</string>
     <string name="both_left_amp_right"><![CDATA[Both (Left & Right)]]></string>
     <string name="share">Share</string>
+
+    <!-- Love Stickers UI Strings -->
+    <string name="love_stickers">Love Stickers</string>
+    <string name="home_subtitle">Express your feelings with cute and romantic stickers for every moment.</string>
+    <string name="for_you">For you</string>
+    <string name="nav_illustration">Illustration</string>
+    <string name="nav_picture">Picture</string>
+    <string name="nav_favorite">Favorite</string>
+    <string name="nav_settings">Settings</string>
+    <string name="single_sticker">Single Sticker</string>
+    <string name="other_stickers">Other Stickers</string>
+    <string name="add_to_whatsapp">Add to WhatsApp</string>
+    <string name="add_to_telegram">Add to Telegram</string>
+    <string name="download">Download</string>
+    <string name="tap_sticker_hint">Tap any sticker to send it separately</string>
+    <string name="items_count">%1$d items</string>
+    <string name="empty_favorites">No favorite sticker packs yet</string>
+    <string name="version_plain">Version %1$s</string>
+
+    <string name="storage_permission" tools:ignore="MissingTranslation">Storage Access</string>
+    <string name="sticker_saved" tools:ignore="MissingTranslation">Sticker saved to Gallery!</string>
+    <string name="stickers_saved" tools:ignore="MissingTranslation">Stickers saved to Gallery!</string>
+    <string name="sticker_save_failed" tools:ignore="MissingTranslation">Failed to save sticker</string>
+    <string name="whatsapp_not_installed" tools:ignore="MissingTranslation">WhatsApp is not installed on this device</string>
+    <string name="telegram_not_installed" tools:ignore="MissingTranslation">Telegram is not installed on this device</string>
+    <string name="share_sticker" tools:ignore="MissingTranslation">Share Sticker</string>
 </resources>
