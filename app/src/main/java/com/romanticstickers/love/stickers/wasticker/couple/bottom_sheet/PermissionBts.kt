@@ -29,7 +29,7 @@ class PermissionBts : BaseBottomSheetFragment<LayoutBtsPerBinding>(true) {
             notifyGrantedAndDismiss()
         } else {
             val permission = PermissionManager.getStoragePermission()
-            if (!shouldShowRequestPermissionRationale(permission)) {
+            if (permission != null && !shouldShowRequestPermissionRationale(permission)) {
                 showSettingsDialog()
             }
         }
@@ -47,6 +47,8 @@ class PermissionBts : BaseBottomSheetFragment<LayoutBtsPerBinding>(true) {
     }
 
     override fun initView() {
+        binding.rowStorage.visibility =
+            if (PermissionManager.getStoragePermission() != null) View.VISIBLE else View.GONE
         binding.rowNotification.visibility =
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) View.VISIBLE else View.GONE
 
@@ -76,7 +78,7 @@ class PermissionBts : BaseBottomSheetFragment<LayoutBtsPerBinding>(true) {
         binding.swOverlay.isEnabled = !isStorage
         binding.swOverlay.setOnCheckedChangeListener { _, isChecked ->
             if (isChecked) {
-                storageLauncher.launch(PermissionManager.getStoragePermission())
+                PermissionManager.getStoragePermission()?.let { storageLauncher.launch(it) }
             }
         }
 

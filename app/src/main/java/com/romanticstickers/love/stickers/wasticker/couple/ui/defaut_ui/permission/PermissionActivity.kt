@@ -47,7 +47,9 @@ class PermissionActivity : BaseActivity<CommonVM, ActivityPermissionBinding>() {
             ActivityResultContracts.RequestPermission()
         ) { isGranted ->
             updatePermissionSwitchStates()
-            if (!isGranted && !shouldShowRequestPermissionRationale(storagePermission)) {
+            if (!isGranted && storagePermission != null &&
+                !shouldShowRequestPermissionRationale(storagePermission)
+            ) {
                 showPermissionSettingsDialog()
             }
         }
@@ -62,6 +64,10 @@ class PermissionActivity : BaseActivity<CommonVM, ActivityPermissionBinding>() {
                 showPermissionSettingsDialog()
             }
         }
+
+        // Legacy write permission is only needed on Android 9 and below
+        binding.rowStorage.visibility =
+            if (storagePermission != null) View.VISIBLE else View.GONE
 
         // Notification runtime permission only exists on Android 13+
         binding.rowNotification.visibility =
@@ -118,7 +124,8 @@ class PermissionActivity : BaseActivity<CommonVM, ActivityPermissionBinding>() {
     }
 
     private fun requestStoragePermission() {
-        perStorageLauncher.launch(PermissionManager.getStoragePermission())
+        val permission = PermissionManager.getStoragePermission() ?: return
+        perStorageLauncher.launch(permission)
     }
 
     private fun requestNotificationPermission() {

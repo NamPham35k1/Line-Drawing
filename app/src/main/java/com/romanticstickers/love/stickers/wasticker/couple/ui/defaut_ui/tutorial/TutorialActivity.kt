@@ -33,10 +33,10 @@ import com.romanticstickers.love.stickers.wasticker.couple.ui.defaut_ui.language
 import com.romanticstickers.love.stickers.wasticker.couple.ui.defaut_ui.permission.PermissionActivity
 import com.romanticstickers.love.stickers.wasticker.couple.ui.feature.main.MainActivity
 import com.romanticstickers.love.stickers.wasticker.couple.utils.Constants
+import com.romanticstickers.love.stickers.wasticker.couple.utils.PermissionManager
 import com.romanticstickers.love.stickers.wasticker.couple.R
 import com.romanticstickers.love.stickers.wasticker.couple.databinding.ActivityTutorialBinding
 import com.romanticstickers.love.stickers.wasticker.couple.share_pref.SharePrefApp
-import com.romanticstickers.love.stickers.wasticker.couple.ui.defaut_ui.wellcome.WelcomeActivity
 import com.vifarmer.ads.lib.organic.TechManager
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -242,7 +242,7 @@ class TutorialActivity : BaseActivity<CommonVM, ActivityTutorialBinding>() {
 
     private fun startNextAct() {
         val openHome = sharePrefApp.isFirstOpenApp
-        if (!openHome) {
+        if (!openHome || PermissionManager.PERMISSION_IN_APP.isEmpty()) {
             showActivity(MainActivity::class.java, null)
             finishAffinity()
         } else {

@@ -17,23 +17,24 @@ import kotlin.let
 
 object PermissionManager {
 
-    fun getStoragePermission(): String {
-        return when {
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU -> Manifest.permission.READ_MEDIA_IMAGES
-            Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q -> Manifest.permission.READ_EXTERNAL_STORAGE
-            else -> Manifest.permission.WRITE_EXTERNAL_STORAGE
+    fun getStoragePermission(): String? {
+        return if (Build.VERSION.SDK_INT < Build.VERSION_CODES.Q) {
+            Manifest.permission.WRITE_EXTERNAL_STORAGE
+        } else {
+            null
         }
     }
 
     fun hasStoragePermission(context: Context): Boolean {
+        val permission = getStoragePermission() ?: return true
         return ContextCompat.checkSelfPermission(
             context,
-            getStoragePermission()
+            permission
         ) == PackageManager.PERMISSION_GRANTED
     }
 
     val PERMISSION_IN_APP: Array<String> = buildList {
-        add(getStoragePermission())
+        getStoragePermission()?.let { add(it) }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
             add(Manifest.permission.POST_NOTIFICATIONS)
         }
