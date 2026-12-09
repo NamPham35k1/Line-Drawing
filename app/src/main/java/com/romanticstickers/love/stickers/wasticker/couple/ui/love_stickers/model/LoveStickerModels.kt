@@ -20,7 +20,10 @@ data class StickerLove(
     val category: String? = null,
 
     @SerializedName("image")
-    val image: String? = null
+    val image: String? = null,
+
+    @SerializedName("type_tab")
+    val typeTab: String? = null
 )
 
 data class StickerItem(

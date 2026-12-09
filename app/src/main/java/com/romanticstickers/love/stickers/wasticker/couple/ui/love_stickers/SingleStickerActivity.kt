@@ -12,6 +12,7 @@ import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.adap
 import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.data.LoveStickerRepository
 import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.model.StickerItem
 import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.model.StickerPack
+import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.model.StickerTabType
 import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.utils.StickerActionHelper
 import com.romanticstickers.love.stickers.wasticker.couple.utils.PermissionManager
 import com.romanticstickers.love.stickers.wasticker.couple.databinding.ActivitySingleStickerBinding
@@ -37,16 +38,24 @@ class SingleStickerActivity : BaseActivity<CommonVM, ActivitySingleStickerBindin
         val stickers = currentPack?.stickers.orEmpty()
         selectedSticker = stickers.firstOrNull { it.id == stickerId } ?: stickers.firstOrNull()
 
-        selectedSticker?.let {
-            binding.ivSelectedSticker.loadStickerImage(it.imageUrl, binding.lottieSelectedLoading)
+        fun updateSelectedImage(sticker: StickerItem) {
+            val isPhoto = currentPack?.tabType == StickerTabType.PICTURE || !sticker.imageUrl.isNullOrEmpty() || sticker.packId.contains("pic", ignoreCase = true) || sticker.packId.contains("api", ignoreCase = true)
+            if (isPhoto) {
+                binding.ivSelectedSticker.scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
+                binding.ivSelectedSticker.setPadding(0, 0, 0, 0)
+            } else {
+                binding.ivSelectedSticker.scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
+                val p = (16 * resources.displayMetrics.density).toInt()
+                binding.ivSelectedSticker.setPadding(p, p, p, p)
+            }
+            binding.ivSelectedSticker.loadStickerImage(sticker.imageUrl, binding.lottieSelectedLoading)
         }
+
+        selectedSticker?.let { updateSelectedImage(it) }
 
         otherStickersAdapter = WhiteTileStickerAdapter { sticker ->
             selectedSticker = sticker
-            binding.ivSelectedSticker.loadStickerImage(
-                sticker.imageUrl,
-                binding.lottieSelectedLoading
-            )
+            updateSelectedImage(sticker)
         }
 
         binding.rvOtherStickers.apply {

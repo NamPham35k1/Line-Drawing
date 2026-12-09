@@ -50,15 +50,22 @@ object LoveStickerRepository {
     private fun parseStickerLovesToPacks(items: List<StickerLove>): List<StickerPack> {
         val result = mutableListOf<StickerPack>()
 
-        val groupedBySectionAndCategory = items.groupBy { item ->
+        val groupedByTabSectionCategory = items.groupBy { item ->
+            val typeTab = item.typeTab.orEmpty().trim().ifEmpty { "ILLUSTRATION" }
             val section = item.sectionName.orEmpty().trim().ifEmpty { "Romance" }
             val category = item.category.orEmpty().trim().ifEmpty { "Love Stickers" }
-            section to category
+            Triple(typeTab, section, category)
         }
 
-        groupedBySectionAndCategory.entries.forEachIndexed { packIdx, (key, listInCat) ->
-            val (sectionName, catTitle) = key
+        groupedByTabSectionCategory.entries.forEachIndexed { packIdx, (key, listInCat) ->
+            val (typeTabStr, sectionName, catTitle) = key
             val firstItem = listInCat.firstOrNull()
+
+            val tabType = if (typeTabStr.equals("PICTURE", ignoreCase = true)) {
+                StickerTabType.PICTURE
+            } else {
+                StickerTabType.ILLUSTRATION
+            }
 
             val packId = "api_pack_${packIdx + 1}"
             val stickers = listInCat.mapIndexed { stkIdx, stk ->
@@ -74,7 +81,7 @@ object LoveStickerRepository {
                     id = packId,
                     title = catTitle,
                     categoryName = sectionName,
-                    tabType = StickerTabType.ILLUSTRATION,
+                    tabType = tabType,
                     thumbnailUrl = firstItem?.image,
                     stickers = stickers,
                     isFavorite = packIdx < 2
@@ -88,11 +95,7 @@ object LoveStickerRepository {
         get() = _packs.value.flatMap { it.stickers }.take(10)
 
     fun getSectionsForTab(tabType: StickerTabType, allPacks: List<StickerPack> = _packs.value): List<StickerCategorySection> {
-        val packsForTab = if (isApiDataLoaded) {
-            allPacks
-        } else {
-            allPacks.filter { it.tabType == tabType }
-        }
+        val packsForTab = allPacks.filter { it.tabType == tabType }
         val grouped = packsForTab.groupBy { it.categoryName }
         return grouped.entries.mapIndexed { idx, (categoryName, packList) ->
             StickerCategorySection(
@@ -107,11 +110,11 @@ object LoveStickerRepository {
     fun getPacksByCategory(categoryName: String, tabType: StickerTabType? = null): List<StickerPack> {
         val current = _packs.value
         if (categoryName.equals("For you", ignoreCase = true)) {
-            return current
+            return if (tabType != null) current.filter { it.tabType == tabType } else current
         }
         return current.filter { pack ->
             pack.categoryName.equals(categoryName, ignoreCase = true) &&
-                (isApiDataLoaded || tabType == null || pack.tabType == tabType)
+                (tabType == null || pack.tabType == tabType)
         }
     }
 

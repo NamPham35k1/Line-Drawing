@@ -2,6 +2,7 @@ package com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.ada
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import android.widget.ImageView
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.ListAdapter
@@ -10,6 +11,7 @@ import com.romanticstickers.love.stickers.wasticker.couple.extention.loadSticker
 import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.model.StickerCategorySection
 import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.model.StickerItem
 import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.model.StickerPack
+import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.model.StickerTabType
 import com.romanticstickers.love.stickers.wasticker.couple.R
 import com.romanticstickers.love.stickers.wasticker.couple.databinding.ItemLoveCategorySectionBinding
 import com.romanticstickers.love.stickers.wasticker.couple.databinding.ItemLoveForYouStickerBinding
@@ -54,6 +56,14 @@ class CompactPackAdapter(
     override fun onBindViewHolder(holder: VH, position: Int) {
         val item = getItem(position)
         val ctx = holder.binding.root.context
+        if (item.tabType == StickerTabType.PICTURE) {
+            holder.binding.ivThumbnail.scaleType = ImageView.ScaleType.CENTER_CROP
+            holder.binding.ivThumbnail.setPadding(0, 0, 0, 0)
+        } else {
+            holder.binding.ivThumbnail.scaleType = ImageView.ScaleType.FIT_CENTER
+            val p = (12 * ctx.resources.displayMetrics.density).toInt()
+            holder.binding.ivThumbnail.setPadding(p, p, p, p)
+        }
         holder.binding.ivThumbnail.loadStickerImage(item.thumbnailUrl, holder.binding.lottieLoading)
         holder.binding.tvTitle.text = item.title
         holder.binding.tvCount.text = ctx.getString(R.string.items_count, item.itemCount)
@@ -82,6 +92,14 @@ class GridPackAdapter(
     override fun onBindViewHolder(holder: VH, position: Int) {
         val item = getItem(position)
         val ctx = holder.binding.root.context
+        if (item.tabType == StickerTabType.PICTURE) {
+            holder.binding.ivThumbnail.scaleType = ImageView.ScaleType.CENTER_CROP
+            holder.binding.ivThumbnail.setPadding(0, 0, 0, 0)
+        } else {
+            holder.binding.ivThumbnail.scaleType = ImageView.ScaleType.FIT_CENTER
+            val p = (18 * ctx.resources.displayMetrics.density).toInt()
+            holder.binding.ivThumbnail.setPadding(p, p, p, p)
+        }
         holder.binding.ivThumbnail.loadStickerImage(item.thumbnailUrl, holder.binding.lottieLoading)
         holder.binding.tvTitle.text = item.title
         holder.binding.tvCount.text = ctx.getString(R.string.items_count, item.itemCount)
@@ -129,6 +147,7 @@ class CategorySectionAdapter(
 }
 
 class WhiteTileStickerAdapter(
+    private val isPictureMode: Boolean = false,
     private val onStickerClick: (StickerItem) -> Unit
 ) : ListAdapter<StickerItem, WhiteTileStickerAdapter.VH>(StickerDiff) {
 
@@ -143,6 +162,16 @@ class WhiteTileStickerAdapter(
 
     override fun onBindViewHolder(holder: VH, position: Int) {
         val item = getItem(position)
+        val ctx = holder.binding.root.context
+        val isPhoto = isPictureMode || !item.imageUrl.isNullOrEmpty() || item.packId.contains("pic", ignoreCase = true) || item.packId.contains("api", ignoreCase = true)
+        if (isPhoto) {
+            holder.binding.ivSticker.scaleType = ImageView.ScaleType.CENTER_CROP
+            holder.binding.ivSticker.setPadding(0, 0, 0, 0)
+        } else {
+            holder.binding.ivSticker.scaleType = ImageView.ScaleType.FIT_CENTER
+            val p = (8 * ctx.resources.displayMetrics.density).toInt()
+            holder.binding.ivSticker.setPadding(p, p, p, p)
+        }
         holder.binding.ivSticker.loadStickerImage(item.imageUrl, holder.binding.lottieLoading)
         holder.binding.cardSticker.setOnClickListener { onStickerClick(item) }
     }

@@ -13,6 +13,7 @@ import com.romanticstickers.love.stickers.wasticker.couple.extention.loadSticker
 import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.adapter.WhiteTileStickerAdapter
 import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.data.LoveStickerRepository
 import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.model.StickerPack
+import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.model.StickerTabType
 import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.utils.StickerActionHelper
 import com.romanticstickers.love.stickers.wasticker.couple.utils.PermissionManager
 import com.romanticstickers.love.stickers.wasticker.couple.R
@@ -94,6 +95,14 @@ class OpenStickerPackActivity : BaseActivity<CommonVM, ActivityOpenStickerPackBi
                         binding.tvTopTitle.text = pack.title
                         binding.tvPackTitle.text = pack.title
                         binding.tvPackCount.text = getString(R.string.items_count, pack.itemCount)
+                        if (pack.tabType == StickerTabType.PICTURE) {
+                            binding.ivPackThumb.scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
+                            binding.ivPackThumb.setPadding(0, 0, 0, 0)
+                        } else {
+                            binding.ivPackThumb.scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
+                            val p = (10 * resources.displayMetrics.density).toInt()
+                            binding.ivPackThumb.setPadding(p, p, p, p)
+                        }
                         binding.ivPackThumb.loadStickerImage(pack.thumbnailUrl, binding.lottiePackThumbLoading)
                         binding.ivPackFavorite.setImageResource(
                             if (pack.isFavorite) R.drawable.ic_love_heart_bold else R.drawable.ic_love_heart_linear

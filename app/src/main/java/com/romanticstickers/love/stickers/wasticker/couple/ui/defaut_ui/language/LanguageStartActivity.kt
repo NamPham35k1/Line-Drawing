@@ -187,39 +187,7 @@ class LanguageStartActivity : BaseActivity<LanguageViewModel, ActivityLanguageBi
 
     fun ivDone(v: View) {
         preloadANativeMainIntro()
-        InterManager.loadInterAdPreload(
-            this,
-            Constants.AdsKey.inter_intro,
-            Constants.RemoteKeys.inter_intro
-        )
-        lifecycleScope.launch {
-            delay(5000L)
-            if (Admob.getInstance().checkCondition(this@LanguageStartActivity, Constants.AdsKey.inter_splash) &&
-                !TechManager.getInstance().isTech(this@LanguageStartActivity) &&
-                Admob.getInstance().interstitialAdSplashHigh != null
-            ) {
-                Admob.getInstance().showInterAds(this@LanguageStartActivity, Admob.getInstance().interstitialAdSplashHigh, object : InterCallback() {
-                    override fun onNextAction() {
-                        super.onNextAction()
-                        startNextAct()
-                    }
-                }, false, Constants.RemoteKeys.inter_splash)
-            } else if (Admob.getInstance().checkCondition(this@LanguageStartActivity,
-                    Constants.AdsKey.inter_splash
-                ) &&
-                !TechManager.getInstance().isTech(this@LanguageStartActivity) &&
-                Admob.getInstance().interstitialAdSplash != null
-            ) {
-                Admob.getInstance().showInterAds(this@LanguageStartActivity, Admob.getInstance().interstitialAdSplash, object : InterCallback() {
-                    override fun onNextAction() {
-                        super.onNextAction()
-                        startNextAct()
-                    }
-                }, false, Constants.RemoteKeys.inter_splash)
-            } else {
-                startNextAct()
-            }
-        }
+        startNextAct()
     }
 
 
