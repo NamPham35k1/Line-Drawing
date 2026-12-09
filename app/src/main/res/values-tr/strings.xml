@@ -90,4 +90,27 @@
     <string name="opacity">Opaklık</string>
     <string name="both_left_amp_right"><![CDATA[Her İkisi (Sol ve Sağ)]]></string>
     <string name="share">Paylaş</string>
+    <string name="love_stickers">Aşk Çıkartmaları</string>
+    <string name="home_subtitle">Her an için sevimli ve romantik çıkartmalarla duygularını ifade et.</string>
+    <string name="for_you">Senin için</string>
+    <string name="nav_illustration">İllüstrasyon</string>
+    <string name="nav_picture">Resim</string>
+    <string name="nav_favorite">Favoriler</string>
+    <string name="nav_settings">Ayarlar</string>
+    <string name="single_sticker">Tekli Çıkartma</string>
+    <string name="other_stickers">Diğer Çıkartmalar</string>
+    <string name="add_to_whatsapp">WhatsApp\'a Ekle</string>
+    <string name="add_to_telegram">Telegram\'a Ekle</string>
+    <string name="download">İndir</string>
+    <string name="tap_sticker_hint">Ayrı olarak göndermek için herhangi bir çıkartmaya dokunun</string>
+    <string name="items_count">%1$d öğe</string>
+    <string name="empty_favorites">Henüz favori çıkartma paketi yok</string>
+    <string name="version_plain">Sürüm %1$s</string>
+    <string name="storage_permission">Depolama Erişimi</string>
+    <string name="sticker_saved">Çıkartma Galeri\'ye kaydedildi!</string>
+    <string name="stickers_saved">Çıkartmalar Galeri\'ye kaydedildi!</string>
+    <string name="sticker_save_failed">Çıkartma kaydedilemedi</string>
+    <string name="whatsapp_not_installed">WhatsApp bu cihazda yüklü değil</string>
+    <string name="telegram_not_installed">Telegram bu cihazda yüklü değil</string>
+    <string name="share_sticker">Çıkartmayı Paylaş</string>
 </resources>

@@ -90,4 +90,27 @@
     <string name="opacity">Непрозрачность</string>
     <string name="both_left_amp_right"><![CDATA[Оба (слева и справа)]]></string>
     <string name="share">Поделиться</string>
+    <string name="love_stickers">Любовные стикеры</string>
+    <string name="home_subtitle">Выразите свои чувства с помощью милых и романтичных стикеров для каждого момента.</string>
+    <string name="for_you">Для вас</string>
+    <string name="nav_illustration">Иллюстрации</string>
+    <string name="nav_picture">Картинки</string>
+    <string name="nav_favorite">Избранное</string>
+    <string name="nav_settings">Настройки</string>
+    <string name="single_sticker">Один стикер</string>
+    <string name="other_stickers">Другие стикеры</string>
+    <string name="add_to_whatsapp">Добавить в WhatsApp</string>
+    <string name="add_to_telegram">Добавить в Telegram</string>
+    <string name="download">Скачать</string>
+    <string name="tap_sticker_hint">Нажмите на любой стикер, чтобы отправить его отдельно</string>
+    <string name="items_count">%1$d шт.</string>
+    <string name="empty_favorites">Пока нет избранных наборов стикеров</string>
+    <string name="version_plain">Версия %1$s</string>
+    <string name="storage_permission">Доступ к памяти</string>
+    <string name="sticker_saved">Стикер сохранён в галерею!</string>
+    <string name="stickers_saved">Стикеры сохранены в галерею!</string>
+    <string name="sticker_save_failed">Не удалось сохранить стикер</string>
+    <string name="whatsapp_not_installed">WhatsApp не установлен на этом устройстве</string>
+    <string name="telegram_not_installed">Telegram не установлен на этом устройстве</string>
+    <string name="share_sticker">Поделиться стикером</string>
 </resources>

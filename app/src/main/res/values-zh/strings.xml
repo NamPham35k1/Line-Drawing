@@ -90,4 +90,27 @@
     <string name="opacity">不透明度</string>
     <string name="both_left_amp_right"><![CDATA[两者（左和右）]]></string>
     <string name="share">分享</string>
+    <string name="love_stickers">爱情贴纸</string>
+    <string name="home_subtitle">用可爱浪漫的贴纸表达每一刻的心意。</string>
+    <string name="for_you">为你推荐</string>
+    <string name="nav_illustration">插画</string>
+    <string name="nav_picture">图片</string>
+    <string name="nav_favorite">收藏</string>
+    <string name="nav_settings">设置</string>
+    <string name="single_sticker">单个贴纸</string>
+    <string name="other_stickers">其他贴纸</string>
+    <string name="add_to_whatsapp">添加到 WhatsApp</string>
+    <string name="add_to_telegram">添加到 Telegram</string>
+    <string name="download">下载</string>
+    <string name="tap_sticker_hint">点击任意贴纸可单独发送</string>
+    <string name="items_count">%1$d 项</string>
+    <string name="empty_favorites">暂无收藏的贴纸包</string>
+    <string name="version_plain">版本 %1$s</string>
+    <string name="storage_permission">存储访问权限</string>
+    <string name="sticker_saved">贴纸已保存到相册！</string>
+    <string name="stickers_saved">贴纸已保存到相册！</string>
+    <string name="sticker_save_failed">保存贴纸失败</string>
+    <string name="whatsapp_not_installed">此设备未安装 WhatsApp</string>
+    <string name="telegram_not_installed">此设备未安装 Telegram</string>
+    <string name="share_sticker">分享贴纸</string>
 </resources>

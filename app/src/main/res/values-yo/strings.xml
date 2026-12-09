@@ -90,4 +90,27 @@
     <string name="opacity">Òótọ́</string>
     <string name="both_left_amp_right"><![CDATA[Mejeeji (Osi & otun)]]></string>
     <string name="share">Pin</string>
+    <string name="love_stickers">Àwọn Stíkà Ìfẹ́</string>
+    <string name="home_subtitle">Sọ ìmọ̀lára rẹ jáde pẹ̀lú àwọn stíkà ẹlẹ́wà àti onífẹ̀ẹ́ fún gbogbo àkókò.</string>
+    <string name="for_you">Fún ọ</string>
+    <string name="nav_illustration">Àwòrán Àyàwò</string>
+    <string name="nav_picture">Àwòrán</string>
+    <string name="nav_favorite">Ààyò</string>
+    <string name="nav_settings">Àwọn Ètò</string>
+    <string name="single_sticker">Stíkà Kan</string>
+    <string name="other_stickers">Àwọn Stíkà Mìíràn</string>
+    <string name="add_to_whatsapp">Fi kún WhatsApp</string>
+    <string name="add_to_telegram">Fi kún Telegram</string>
+    <string name="download">Ṣe ìgbàsílẹ̀</string>
+    <string name="tap_sticker_hint">Tẹ stíkà èyíkéyìí láti fi ránṣẹ́ lọ́tọ̀ọ̀tọ̀</string>
+    <string name="items_count">Àwọn ohun %1$d</string>
+    <string name="empty_favorites">Kò sí àkójọpọ̀ stíkà ààyò síbẹ̀</string>
+    <string name="version_plain">Ẹ̀yà %1$s</string>
+    <string name="storage_permission">Ìwọlé Ìpamọ́</string>
+    <string name="sticker_saved">A ti fi stíkà pamọ́ sí Àwòrán!</string>
+    <string name="stickers_saved">A ti fi àwọn stíkà pamọ́ sí Àwòrán!</string>
+    <string name="sticker_save_failed">Kò lè fi stíkà pamọ́</string>
+    <string name="whatsapp_not_installed">A kò fi WhatsApp sórí ẹ̀rọ yìí</string>
+    <string name="telegram_not_installed">A kò fi Telegram sórí ẹ̀rọ yìí</string>
+    <string name="share_sticker">Pín Stíkà</string>
 </resources>

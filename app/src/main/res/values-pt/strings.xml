@@ -90,4 +90,27 @@
     <string name="opacity">Opacidade</string>
     <string name="both_left_amp_right"><![CDATA[Ambos (esquerda e direita)]]></string>
     <string name="share">Compartilhar</string>
+    <string name="love_stickers">Figurinhas de Amor</string>
+    <string name="home_subtitle">Expresse seus sentimentos com figurinhas fofas e românticas para cada momento.</string>
+    <string name="for_you">Para você</string>
+    <string name="nav_illustration">Ilustração</string>
+    <string name="nav_picture">Imagem</string>
+    <string name="nav_favorite">Favoritos</string>
+    <string name="nav_settings">Configurações</string>
+    <string name="single_sticker">Figurinha única</string>
+    <string name="other_stickers">Outras figurinhas</string>
+    <string name="add_to_whatsapp">Adicionar ao WhatsApp</string>
+    <string name="add_to_telegram">Adicionar ao Telegram</string>
+    <string name="download">Baixar</string>
+    <string name="tap_sticker_hint">Toque em qualquer figurinha para enviá-la separadamente</string>
+    <string name="items_count">%1$d itens</string>
+    <string name="empty_favorites">Nenhum pacote de figurinhas favorito ainda</string>
+    <string name="version_plain">Versão %1$s</string>
+    <string name="storage_permission">Acesso ao armazenamento</string>
+    <string name="sticker_saved">Figurinha salva na Galeria!</string>
+    <string name="stickers_saved">Figurinhas salvas na Galeria!</string>
+    <string name="sticker_save_failed">Falha ao salvar a figurinha</string>
+    <string name="whatsapp_not_installed">WhatsApp não está instalado neste dispositivo</string>
+    <string name="telegram_not_installed">Telegram não está instalado neste dispositivo</string>
+    <string name="share_sticker">Compartilhar figurinha</string>
 </resources>

@@ -90,4 +90,27 @@
     <string name="opacity">Opacité</string>
     <string name="both_left_amp_right"><![CDATA[Les deux (gauche et droite)]]></string>
     <string name="share">Partager</string>
+    <string name="love_stickers">Stickers d\'amour</string>
+    <string name="home_subtitle">Exprimez vos sentiments avec des stickers mignons et romantiques pour chaque moment.</string>
+    <string name="for_you">Pour vous</string>
+    <string name="nav_illustration">Illustration</string>
+    <string name="nav_picture">Image</string>
+    <string name="nav_favorite">Favoris</string>
+    <string name="nav_settings">Paramètres</string>
+    <string name="single_sticker">Sticker unique</string>
+    <string name="other_stickers">Autres stickers</string>
+    <string name="add_to_whatsapp">Ajouter à WhatsApp</string>
+    <string name="add_to_telegram">Ajouter à Telegram</string>
+    <string name="download">Télécharger</string>
+    <string name="tap_sticker_hint">Appuyez sur un sticker pour l\'envoyer séparément</string>
+    <string name="items_count">%1$d éléments</string>
+    <string name="empty_favorites">Aucun pack de stickers favori pour le moment</string>
+    <string name="version_plain">Version %1$s</string>
+    <string name="storage_permission">Accès au stockage</string>
+    <string name="sticker_saved">Sticker enregistré dans la galerie !</string>
+    <string name="stickers_saved">Stickers enregistrés dans la galerie !</string>
+    <string name="sticker_save_failed">Échec de l\'enregistrement du sticker</string>
+    <string name="whatsapp_not_installed">WhatsApp n\'est pas installé sur cet appareil</string>
+    <string name="telegram_not_installed">Telegram n\'est pas installé sur cet appareil</string>
+    <string name="share_sticker">Partager le sticker</string>
 </resources>

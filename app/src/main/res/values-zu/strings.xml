@@ -90,4 +90,27 @@
     <string name="opacity">Ukungaboni kahle</string>
     <string name="both_left_amp_right"><![CDATA[Kokubili (Kwesobunxele nakwesokudla)]]></string>
     <string name="share">Yabelana</string>
+    <string name="love_stickers">Izitika Zothando</string>
+    <string name="home_subtitle">Veza imizwa yakho ngezitika ezinhle nezinothando zawo wonke umzuzu.</string>
+    <string name="for_you">Okwakho</string>
+    <string name="nav_illustration">Imidwebo</string>
+    <string name="nav_picture">Izithombe</string>
+    <string name="nav_favorite">Izintandokazi</string>
+    <string name="nav_settings">Izilungiselelo</string>
+    <string name="single_sticker">Isitika Esinye</string>
+    <string name="other_stickers">Ezinye Izitika</string>
+    <string name="add_to_whatsapp">Engeza ku-WhatsApp</string>
+    <string name="add_to_telegram">Engeza ku-Telegram</string>
+    <string name="download">Landa</string>
+    <string name="tap_sticker_hint">Thepha noma yisiphi isitika ukuze usithumele ngokwehlukana</string>
+    <string name="items_count">Izinto ezingu-%1$d</string>
+    <string name="empty_favorites">Awekho amaphakethe ezitika ayintandokazi okwamanje</string>
+    <string name="version_plain">Inguqulo %1$s</string>
+    <string name="storage_permission">Ukufinyelela Kwisitoreji</string>
+    <string name="sticker_saved">Isitika silondolozwe kugalari!</string>
+    <string name="stickers_saved">Izitika zilondolozwe kugalari!</string>
+    <string name="sticker_save_failed">Kwehlulekile ukulondoloza isitika</string>
+    <string name="whatsapp_not_installed">I-WhatsApp ayifakiwe kule divayisi</string>
+    <string name="telegram_not_installed">I-Telegram ayifakiwe kule divayisi</string>
+    <string name="share_sticker">Yabelana Ngesitika</string>
 </resources>

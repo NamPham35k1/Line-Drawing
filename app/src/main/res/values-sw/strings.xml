@@ -90,4 +90,27 @@
     <string name="opacity">Uwazi</string>
     <string name="both_left_amp_right"><![CDATA[Zote mbili (Kushoto na Kulia)]]></string>
     <string name="share">Shiriki</string>
+    <string name="love_stickers">Stika za Mapenzi</string>
+    <string name="home_subtitle">Eleza hisia zako kwa stika nzuri na za kimapenzi kwa kila wakati.</string>
+    <string name="for_you">Kwa ajili yako</string>
+    <string name="nav_illustration">Mchoro</string>
+    <string name="nav_picture">Picha</string>
+    <string name="nav_favorite">Vipendwa</string>
+    <string name="nav_settings">Mipangilio</string>
+    <string name="single_sticker">Stika Moja</string>
+    <string name="other_stickers">Stika Nyingine</string>
+    <string name="add_to_whatsapp">Ongeza kwenye WhatsApp</string>
+    <string name="add_to_telegram">Ongeza kwenye Telegram</string>
+    <string name="download">Pakua</string>
+    <string name="tap_sticker_hint">Gusa stika yoyote ili kuituma peke yake</string>
+    <string name="items_count">Vipengee %1$d</string>
+    <string name="empty_favorites">Bado hakuna vifurushi vya stika unavyovipenda</string>
+    <string name="version_plain">Toleo %1$s</string>
+    <string name="storage_permission">Ufikiaji wa Hifadhi</string>
+    <string name="sticker_saved">Stika imehifadhiwa kwenye Ghala!</string>
+    <string name="stickers_saved">Stika zimehifadhiwa kwenye Ghala!</string>
+    <string name="sticker_save_failed">Imeshindwa kuhifadhi stika</string>
+    <string name="whatsapp_not_installed">WhatsApp haijasakinishwa kwenye kifaa hiki</string>
+    <string name="telegram_not_installed">Telegram haijasakinishwa kwenye kifaa hiki</string>
+    <string name="share_sticker">Shiriki Stika</string>
 </resources>

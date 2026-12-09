@@ -90,4 +90,27 @@
     <string name="opacity">Ondeursigtigheid</string>
     <string name="both_left_amp_right"><![CDATA[Beide (links en regs)]]></string>
     <string name="share">Deel</string>
+    <string name="love_stickers">Liefdesplakkers</string>
+    <string name="home_subtitle">Druk jou gevoelens uit met oulike en romantiese plakkers vir elke oomblik.</string>
+    <string name="for_you">Vir jou</string>
+    <string name="nav_illustration">Illustrasie</string>
+    <string name="nav_picture">Prent</string>
+    <string name="nav_favorite">Gunsteling</string>
+    <string name="nav_settings">Instellings</string>
+    <string name="single_sticker">Enkel plakker</string>
+    <string name="other_stickers">Ander plakkers</string>
+    <string name="add_to_whatsapp">Voeg by WhatsApp</string>
+    <string name="add_to_telegram">Voeg by Telegram</string>
+    <string name="download">Laai af</string>
+    <string name="tap_sticker_hint">Tik op enige plakker om dit afsonderlik te stuur</string>
+    <string name="items_count">%1$d items</string>
+    <string name="empty_favorites">Nog geen gunsteling plakkerpakkies nie</string>
+    <string name="version_plain">Weergawe %1$s</string>
+    <string name="storage_permission">Bergingstoegang</string>
+    <string name="sticker_saved">Plakker in Galery gestoor!</string>
+    <string name="stickers_saved">Plakkers in Galery gestoor!</string>
+    <string name="sticker_save_failed">Kon nie plakker stoor nie</string>
+    <string name="whatsapp_not_installed">WhatsApp is nie op hierdie toestel geïnstalleer nie</string>
+    <string name="telegram_not_installed">Telegram is nie op hierdie toestel geïnstalleer nie</string>
+    <string name="share_sticker">Deel plakker</string>
 </resources>

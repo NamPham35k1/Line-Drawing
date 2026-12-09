@@ -90,4 +90,27 @@
     <string name="opacity">ግልጽነት</string>
     <string name="both_left_amp_right"><![CDATA[ሁለቱም (ግራ እና ቀኝ)]]></string>
     <string name="share">አጋራ</string>
+    <string name="love_stickers">የፍቅር ተለጣፊዎች</string>
+    <string name="home_subtitle">ለእያንዳንዱ ቅጽበት በሚያምሩ እና ሮማንቲክ ተለጣፊዎች ስሜትዎን ይግለጹ።</string>
+    <string name="for_you">ለእርስዎ</string>
+    <string name="nav_illustration">ሥዕላዊ መግለጫ</string>
+    <string name="nav_picture">ምስል</string>
+    <string name="nav_favorite">ተወዳጅ</string>
+    <string name="nav_settings">ቅንብሮች</string>
+    <string name="single_sticker">ነጠላ ተለጣፊ</string>
+    <string name="other_stickers">ሌሎች ተለጣፊዎች</string>
+    <string name="add_to_whatsapp">ወደ WhatsApp ጨምር</string>
+    <string name="add_to_telegram">ወደ Telegram ጨምር</string>
+    <string name="download">አውርድ</string>
+    <string name="tap_sticker_hint">ለብቻው ለመላክ ማንኛውንም ተለጣፊ ይንኩ</string>
+    <string name="items_count">%1$d ንጥሎች</string>
+    <string name="empty_favorites">እስካሁን ምንም ተወዳጅ የተለጣፊ ጥቅሎች የሉም</string>
+    <string name="version_plain">ስሪት %1$s</string>
+    <string name="storage_permission">የማከማቻ መዳረሻ</string>
+    <string name="sticker_saved">ተለጣፊው ወደ ጋለሪ ተቀምጧል!</string>
+    <string name="stickers_saved">ተለጣፊዎቹ ወደ ጋለሪ ተቀምጠዋል!</string>
+    <string name="sticker_save_failed">ተለጣፊውን ማስቀመጥ አልተሳካም</string>
+    <string name="whatsapp_not_installed">WhatsApp በዚህ መሣሪያ ላይ አልተጫነም</string>
+    <string name="telegram_not_installed">Telegram በዚህ መሣሪያ ላይ አልተጫነም</string>
+    <string name="share_sticker">ተለጣፊ አጋራ</string>
 </resources>

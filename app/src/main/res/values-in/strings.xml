@@ -90,4 +90,27 @@
     <string name="opacity">Opasitas</string>
     <string name="both_left_amp_right"><![CDATA[Keduanya (Kiri & Kanan)]]></string>
     <string name="share">Bagikan</string>
+    <string name="love_stickers">Stiker Cinta</string>
+    <string name="home_subtitle">Ekspresikan perasaanmu dengan stiker lucu dan romantis untuk setiap momen.</string>
+    <string name="for_you">Untukmu</string>
+    <string name="nav_illustration">Ilustrasi</string>
+    <string name="nav_picture">Gambar</string>
+    <string name="nav_favorite">Favorit</string>
+    <string name="nav_settings">Pengaturan</string>
+    <string name="single_sticker">Stiker Tunggal</string>
+    <string name="other_stickers">Stiker Lainnya</string>
+    <string name="add_to_whatsapp">Tambahkan ke WhatsApp</string>
+    <string name="add_to_telegram">Tambahkan ke Telegram</string>
+    <string name="download">Unduh</string>
+    <string name="tap_sticker_hint">Ketuk stiker mana saja untuk mengirimnya secara terpisah</string>
+    <string name="items_count">%1$d item</string>
+    <string name="empty_favorites">Belum ada paket stiker favorit</string>
+    <string name="version_plain">Versi %1$s</string>
+    <string name="storage_permission">Akses Penyimpanan</string>
+    <string name="sticker_saved">Stiker disimpan ke Galeri!</string>
+    <string name="stickers_saved">Stiker disimpan ke Galeri!</string>
+    <string name="sticker_save_failed">Gagal menyimpan stiker</string>
+    <string name="whatsapp_not_installed">WhatsApp tidak terpasang di perangkat ini</string>
+    <string name="telegram_not_installed">Telegram tidak terpasang di perangkat ini</string>
+    <string name="share_sticker">Bagikan Stiker</string>
 </resources>

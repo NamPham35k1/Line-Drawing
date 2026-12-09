@@ -90,4 +90,27 @@
     <string name="opacity">अपारदर्शिता</string>
     <string name="both_left_amp_right"><![CDATA[दोनों (बाएँ और दाएँ)]]></string>
     <string name="share">साझा करें</string>
+    <string name="love_stickers">लव स्टिकर्स</string>
+    <string name="home_subtitle">हर पल के लिए प्यारे और रोमांटिक स्टिकर्स के साथ अपनी भावनाएं व्यक्त करें।</string>
+    <string name="for_you">आपके लिए</string>
+    <string name="nav_illustration">इलस्ट्रेशन</string>
+    <string name="nav_picture">तस्वीर</string>
+    <string name="nav_favorite">पसंदीदा</string>
+    <string name="nav_settings">सेटिंग्स</string>
+    <string name="single_sticker">सिंगल स्टिकर</string>
+    <string name="other_stickers">अन्य स्टिकर्स</string>
+    <string name="add_to_whatsapp">WhatsApp में जोड़ें</string>
+    <string name="add_to_telegram">Telegram में जोड़ें</string>
+    <string name="download">डाउनलोड करें</string>
+    <string name="tap_sticker_hint">अलग से भेजने के लिए किसी भी स्टिकर पर टैप करें</string>
+    <string name="items_count">%1$d आइटम</string>
+    <string name="empty_favorites">अभी तक कोई पसंदीदा स्टिकर पैक नहीं है</string>
+    <string name="version_plain">संस्करण %1$s</string>
+    <string name="storage_permission">स्टोरेज एक्सेस</string>
+    <string name="sticker_saved">स्टिकर गैलरी में सहेजा गया!</string>
+    <string name="stickers_saved">स्टिकर्स गैलरी में सहेजे गए!</string>
+    <string name="sticker_save_failed">स्टिकर सहेजने में विफल</string>
+    <string name="whatsapp_not_installed">इस डिवाइस पर WhatsApp इंस्टॉल नहीं है</string>
+    <string name="telegram_not_installed">इस डिवाइस पर Telegram इंस्टॉल नहीं है</string>
+    <string name="share_sticker">स्टिकर शेयर करें</string>
 </resources>

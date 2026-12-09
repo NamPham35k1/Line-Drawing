@@ -90,4 +90,27 @@
     <string name="opacity">Opazität</string>
     <string name="both_left_amp_right"><![CDATA[Both (Left & Right)]]></string>
     <string name="share">Teilen</string>
+    <string name="love_stickers">Liebessticker</string>
+    <string name="home_subtitle">Drücke deine Gefühle mit süßen und romantischen Stickern für jeden Moment aus.</string>
+    <string name="for_you">Für dich</string>
+    <string name="nav_illustration">Illustration</string>
+    <string name="nav_picture">Bild</string>
+    <string name="nav_favorite">Favoriten</string>
+    <string name="nav_settings">Einstellungen</string>
+    <string name="single_sticker">Einzelner Sticker</string>
+    <string name="other_stickers">Andere Sticker</string>
+    <string name="add_to_whatsapp">Zu WhatsApp hinzufügen</string>
+    <string name="add_to_telegram">Zu Telegram hinzufügen</string>
+    <string name="download">Herunterladen</string>
+    <string name="tap_sticker_hint">Tippe auf einen Sticker, um ihn einzeln zu senden</string>
+    <string name="items_count">%1$d Elemente</string>
+    <string name="empty_favorites">Noch keine bevorzugten Stickerpakete</string>
+    <string name="version_plain">Version %1$s</string>
+    <string name="storage_permission">Speicherzugriff</string>
+    <string name="sticker_saved">Sticker in der Galerie gespeichert!</string>
+    <string name="stickers_saved">Sticker in der Galerie gespeichert!</string>
+    <string name="sticker_save_failed">Sticker konnte nicht gespeichert werden</string>
+    <string name="whatsapp_not_installed">WhatsApp ist auf diesem Gerät nicht installiert</string>
+    <string name="telegram_not_installed">Telegram ist auf diesem Gerät nicht installiert</string>
+    <string name="share_sticker">Sticker teilen</string>
 </resources>

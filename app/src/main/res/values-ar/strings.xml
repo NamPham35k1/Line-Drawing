@@ -90,4 +90,27 @@
     <string name="opacity">العتامة</string>
     <string name="both_left_amp_right"><![CDATA[كلاهما (يسار ويمين)]]></string>
     <string name="share">شارك</string>
+    <string name="love_stickers">ملصقات الحب</string>
+    <string name="home_subtitle">عبّر عن مشاعرك بملصقات لطيفة ورومانسية لكل لحظة.</string>
+    <string name="for_you">لك</string>
+    <string name="nav_illustration">رسوم توضيحية</string>
+    <string name="nav_picture">صور</string>
+    <string name="nav_favorite">المفضلة</string>
+    <string name="nav_settings">الإعدادات</string>
+    <string name="single_sticker">ملصق فردي</string>
+    <string name="other_stickers">ملصقات أخرى</string>
+    <string name="add_to_whatsapp">إضافة إلى WhatsApp</string>
+    <string name="add_to_telegram">إضافة إلى Telegram</string>
+    <string name="download">تنزيل</string>
+    <string name="tap_sticker_hint">اضغط على أي ملصق لإرساله بشكل منفصل</string>
+    <string name="items_count">%1$d عنصر</string>
+    <string name="empty_favorites">لا توجد حزم ملصقات مفضلة بعد</string>
+    <string name="version_plain">الإصدار %1$s</string>
+    <string name="storage_permission">الوصول إلى التخزين</string>
+    <string name="sticker_saved">تم حفظ الملصق في المعرض!</string>
+    <string name="stickers_saved">تم حفظ الملصقات في المعرض!</string>
+    <string name="sticker_save_failed">فشل في حفظ الملصق</string>
+    <string name="whatsapp_not_installed">تطبيق WhatsApp غير مثبت على هذا الجهاز</string>
+    <string name="telegram_not_installed">تطبيق Telegram غير مثبت على هذا الجهاز</string>
+    <string name="share_sticker">مشاركة الملصق</string>
 </resources>
