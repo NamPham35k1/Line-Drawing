@@ -84,7 +84,7 @@ object LoveStickerRepository {
                     tabType = tabType,
                     thumbnailUrl = firstItem?.image,
                     stickers = stickers,
-                    isFavorite = packIdx < 2
+                    isFavorite = false
                 )
             )
         }
@@ -164,7 +164,7 @@ object LoveStickerRepository {
                         tabType = StickerTabType.ILLUSTRATION,
                         thumbnailRes = R.drawable.img_sticker_sample,
                         stickers = createStickers(id, 15),
-                        isFavorite = catIdx == 0 && packIdx < 2
+                        isFavorite = false
                     )
                 )
             }
@@ -187,7 +187,7 @@ object LoveStickerRepository {
                         tabType = StickerTabType.PICTURE,
                         thumbnailRes = R.drawable.img_sticker_sample,
                         stickers = createStickers(id, 15),
-                        isFavorite = catIdx == 0 && packIdx < 2
+                        isFavorite = false
                     )
                 )
             }
