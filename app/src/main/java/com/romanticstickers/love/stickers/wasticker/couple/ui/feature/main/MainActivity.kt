@@ -17,7 +17,7 @@ import dagger.hilt.android.AndroidEntryPoint
 class MainActivity : BaseActivity<MainActivityVM, ActivityMainBinding>() {
 
     private lateinit var navController: NavController
-    private var currentDestinationId: Int = R.id.homeFragment
+    private var currentDestinationId: Int = R.id.illustrationFragment
 
     override fun createViewModel(): Class<MainActivityVM> = MainActivityVM::class.java
     override fun getViewDataBinding(): ActivityMainBinding = ActivityMainBinding.inflate(layoutInflater)
@@ -27,9 +27,9 @@ class MainActivity : BaseActivity<MainActivityVM, ActivityMainBinding>() {
             supportFragmentManager.findFragmentById(R.id.fragment_container) as NavHostFragment
         navController = navHostFragment.navController
 
-        binding.tabIllustration.setOnClickListener { navigateToTab(R.id.homeFragment) }
-        binding.tabPicture.setOnClickListener { navigateToTab(R.id.compareFragment) }
-        binding.tabFavorite.setOnClickListener { navigateToTab(R.id.toolFragment) }
+        binding.tabIllustration.setOnClickListener { navigateToTab(R.id.illustrationFragment) }
+        binding.tabPicture.setOnClickListener { navigateToTab(R.id.pictureFragment) }
+        binding.tabFavorite.setOnClickListener { navigateToTab(R.id.favoriteFragment) }
         binding.tabSettings.setOnClickListener { navigateToTab(R.id.settingsFragment) }
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
@@ -37,13 +37,13 @@ class MainActivity : BaseActivity<MainActivityVM, ActivityMainBinding>() {
             updateBottomNavSelection(destination.id)
         }
 
-        updateBottomNavSelection(navController.currentDestination?.id ?: R.id.homeFragment)
+        updateBottomNavSelection(navController.currentDestination?.id ?: R.id.illustrationFragment)
     }
 
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         if (intent.getBooleanExtra(EXTRA_SELECT_HOME, false)) {
-            navigateToTab(R.id.homeFragment)
+            navigateToTab(R.id.illustrationFragment)
         }
     }
 
@@ -80,21 +80,21 @@ class MainActivity : BaseActivity<MainActivityVM, ActivityMainBinding>() {
         }
 
         applyTab(
-            destinationId == R.id.homeFragment,
+            destinationId == R.id.illustrationFragment,
             binding.ivNavIllustration,
             binding.tvNavIllustration,
             R.drawable.ic_nav_illustration_on,
             R.drawable.ic_nav_illustration_off
         )
         applyTab(
-            destinationId == R.id.compareFragment,
+            destinationId == R.id.pictureFragment,
             binding.ivNavPicture,
             binding.tvNavPicture,
             R.drawable.ic_nav_picture_on,
             R.drawable.ic_nav_picture_off
         )
         applyTab(
-            destinationId == R.id.toolFragment,
+            destinationId == R.id.favoriteFragment,
             binding.ivNavFavorite,
             binding.tvNavFavorite,
             R.drawable.ic_nav_favorite_on,

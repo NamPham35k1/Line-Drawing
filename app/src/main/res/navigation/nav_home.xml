@@ -3,63 +3,62 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/nav_home"
-    app:startDestination="@id/homeFragment">
-
+    app:startDestination="@id/illustrationFragment">
 
     <fragment
-        android:id="@+id/homeFragment"
-        android:name="com.romanticstickers.love.stickers.wasticker.couple.ui.fragment.fragment_home.HomeFragment"
-        android:label="HomeFragment" >
+        android:id="@+id/illustrationFragment"
+        android:name="com.romanticstickers.love.stickers.wasticker.couple.ui.fragment.fragment_illustration.IllustrationFragment"
+        android:label="IllustrationFragment">
         <action
-            android:id="@+id/action_homeFragment_to_settingsFragment"
+            android:id="@+id/action_illustrationFragment_to_settingsFragment"
             app:destination="@id/settingsFragment" />
         <action
-            android:id="@+id/action_homeFragment_to_statisticFragment"
-            app:destination="@id/compareFragment" />
+            android:id="@+id/action_illustrationFragment_to_pictureFragment"
+            app:destination="@id/pictureFragment" />
         <action
-            android:id="@+id/action_homeFragment_to_toolFragment"
-            app:destination="@id/toolFragment" />
+            android:id="@+id/action_illustrationFragment_to_favoriteFragment"
+            app:destination="@id/favoriteFragment" />
     </fragment>
     <fragment
-        android:id="@+id/compareFragment"
-        android:name="com.romanticstickers.love.stickers.wasticker.couple.ui.fragment.fragment_compare.CompareFragment"
-        android:label="StatisticFragment" >
+        android:id="@+id/pictureFragment"
+        android:name="com.romanticstickers.love.stickers.wasticker.couple.ui.fragment.fragment_picture.PictureFragment"
+        android:label="PictureFragment">
         <action
-            android:id="@+id/action_statisticFragment_to_settingsFragment"
+            android:id="@+id/action_pictureFragment_to_settingsFragment"
             app:destination="@id/settingsFragment" />
         <action
-            android:id="@+id/action_statisticFragment_to_homeFragment"
-            app:destination="@id/homeFragment" />
+            android:id="@+id/action_pictureFragment_to_illustrationFragment"
+            app:destination="@id/illustrationFragment" />
         <action
-            android:id="@+id/action_compareFragment_to_toolFragment"
-            app:destination="@id/toolFragment" />
+            android:id="@+id/action_pictureFragment_to_favoriteFragment"
+            app:destination="@id/favoriteFragment" />
     </fragment>
     <fragment
         android:id="@+id/settingsFragment"
         android:name="com.romanticstickers.love.stickers.wasticker.couple.ui.fragment.fragment_settings.SettingsFragment"
-        android:label="fragment_settings">
+        android:label="SettingsFragment">
         <action
-            android:id="@+id/action_settingsFragment_to_statisticFragment"
-            app:destination="@id/compareFragment" />
+            android:id="@+id/action_settingsFragment_to_pictureFragment"
+            app:destination="@id/pictureFragment" />
         <action
-            android:id="@+id/action_settingsFragment_to_homeFragment"
-            app:destination="@id/homeFragment" />
+            android:id="@+id/action_settingsFragment_to_illustrationFragment"
+            app:destination="@id/illustrationFragment" />
         <action
-            android:id="@+id/action_settingsFragment_to_toolFragment"
-            app:destination="@id/toolFragment" />
+            android:id="@+id/action_settingsFragment_to_favoriteFragment"
+            app:destination="@id/favoriteFragment" />
     </fragment>
     <fragment
-        android:id="@+id/toolFragment"
-        android:name="com.romanticstickers.love.stickers.wasticker.couple.ui.fragment.fragment_tool.ToolFragment"
-        android:label="fragment_tool">
+        android:id="@+id/favoriteFragment"
+        android:name="com.romanticstickers.love.stickers.wasticker.couple.ui.fragment.fragment_favorite.FavoriteFragment"
+        android:label="FavoriteFragment">
         <action
-            android:id="@+id/action_toolFragment_to_homeFragment"
-            app:destination="@id/homeFragment" />
+            android:id="@+id/action_favoriteFragment_to_illustrationFragment"
+            app:destination="@id/illustrationFragment" />
         <action
-            android:id="@+id/action_toolFragment_to_compareFragment"
-            app:destination="@id/compareFragment" />
+            android:id="@+id/action_favoriteFragment_to_pictureFragment"
+            app:destination="@id/pictureFragment" />
         <action
-            android:id="@+id/action_toolFragment_to_settingsFragment"
+            android:id="@+id/action_favoriteFragment_to_settingsFragment"
             app:destination="@id/settingsFragment" />
     </fragment>
 </navigation>

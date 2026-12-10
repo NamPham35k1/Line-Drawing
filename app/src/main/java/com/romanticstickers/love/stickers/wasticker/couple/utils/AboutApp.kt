@@ -18,7 +18,7 @@ fun Activity.shareApp() {
 
 fun Activity.policy() {
     AppOpenManager.getInstance().disableAppResumeWithActivity(MainActivity::class.java)
-    val url = "https://sites.google.com/vtdglobal.com/personal-loan-loan-tool-policy/home"
+    val url = "https://sites.google.com/view/app84-love-stickers/home"
     val i = Intent(Intent.ACTION_VIEW)
     i.data = url.toUri()
     startActivity(i)
