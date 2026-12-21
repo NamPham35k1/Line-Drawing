@@ -16,6 +16,8 @@ import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.mode
 import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.utils.StickerActionHelper
 import com.romanticstickers.love.stickers.wasticker.couple.utils.PermissionManager
 import com.romanticstickers.love.stickers.wasticker.couple.databinding.ActivitySingleStickerBinding
+import com.romanticstickers.love.stickers.wasticker.couple.ads.AdsHelper
+import com.romanticstickers.love.stickers.wasticker.couple.utils.Constants
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -65,7 +67,9 @@ class SingleStickerActivity : BaseActivity<CommonVM, ActivitySingleStickerBindin
         otherStickersAdapter.submitList(stickers)
 
         binding.icBack.setOnClickListener {
-            onBackPressedDispatcher.onBackPressed()
+            AdsHelper.loadAndShowInter(this, Constants.RemoteKeys.inter_back, Constants.AdsKey.inter_back) {
+                finish()
+            }
         }
 
         binding.ivHome.setOnClickListener {

@@ -17,6 +17,7 @@ import com.romanticstickers.love.stickers.wasticker.couple.ui.feature.main.MainA
 import com.romanticstickers.love.stickers.wasticker.couple.utils.Constants
 import com.romanticstickers.love.stickers.wasticker.couple.utils.PermissionManager
 import com.romanticstickers.love.stickers.wasticker.couple.databinding.ActivityPermissionBinding
+import com.romanticstickers.love.stickers.wasticker.couple.utils.setupCtaZoomAnimation
 import com.vifarmer.ads.lib.Utils.EventTrackingHelper
 import com.vifarmer.ads.lib.ads.app_open_ads.AppOpenManager
 
@@ -32,6 +33,8 @@ class PermissionActivity : BaseActivity<CommonVM, ActivityPermissionBinding>() {
 
     override fun initView() {
         EventTrackingHelper.logEvent(this, Constants.TrackingKeys.permission_open)
+        binding.frAds.setupCtaZoomAnimation()
+
         AdsHelper.loadNative(
             this,
             this,

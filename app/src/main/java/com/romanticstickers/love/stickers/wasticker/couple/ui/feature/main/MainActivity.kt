@@ -1,6 +1,7 @@
 package com.romanticstickers.love.stickers.wasticker.couple.ui.feature.main
 
 import android.content.Intent
+import android.view.View
 import android.widget.ImageView
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
@@ -11,6 +12,9 @@ import com.romanticstickers.love.stickers.wasticker.couple.base.BaseActivity
 import com.romanticstickers.love.stickers.wasticker.couple.custome_view.LoveGradientTextView
 import com.romanticstickers.love.stickers.wasticker.couple.R
 import com.romanticstickers.love.stickers.wasticker.couple.databinding.ActivityMainBinding
+import com.romanticstickers.love.stickers.wasticker.couple.ads.AdsHelper
+import com.romanticstickers.love.stickers.wasticker.couple.utils.Constants
+import com.vifarmer.ads.lib.ads.collapse_banner_ads.CollapseBannerManager
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
@@ -18,6 +22,7 @@ class MainActivity : BaseActivity<MainActivityVM, ActivityMainBinding>() {
 
     private lateinit var navController: NavController
     private var currentDestinationId: Int = R.id.illustrationFragment
+    private var collapseBanner: CollapseBannerManager? = null
 
     override fun createViewModel(): Class<MainActivityVM> = MainActivityVM::class.java
     override fun getViewDataBinding(): ActivityMainBinding = ActivityMainBinding.inflate(layoutInflater)
@@ -33,11 +38,22 @@ class MainActivity : BaseActivity<MainActivityVM, ActivityMainBinding>() {
         binding.tabSettings.setOnClickListener { navigateToTab(R.id.settingsFragment) }
 
         navController.addOnDestinationChangedListener { _, destination, _ ->
+            val isTabChanged = currentDestinationId != destination.id
             currentDestinationId = destination.id
+            if (isTabChanged) collapseBanner?.reloadAdNow()
             updateBottomNavSelection(destination.id)
         }
 
         updateBottomNavSelection(navController.currentDestination?.id ?: R.id.illustrationFragment)
+
+        collapseBanner = AdsHelper.loadCollapseBanner(
+            activity = this,
+            lifecycleOwner = this,
+            adsKey = Constants.AdsKey.collap_home,
+            remoteKey = Constants.RemoteKeys.collap_home,
+            frAds = binding.flAdBanner
+        )
+        binding.flAdBanner.visibility = if (collapseBanner != null) View.VISIBLE else View.GONE
     }
 
     override fun onNewIntent(intent: Intent) {

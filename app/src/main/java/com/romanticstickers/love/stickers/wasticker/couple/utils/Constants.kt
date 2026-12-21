@@ -20,6 +20,7 @@ object Constants {
         const val banner_setting = "banner_setting"
 
         const val open_splash = "open_splash"
+        const val click_dropdown_native = "click_dropdown_native"
         const val inter_splash = "inter_splash"
         const val ani_cta_native = "ani_cta_native"
         const val native_language = "native_language"
@@ -50,6 +51,10 @@ object Constants {
         const val inter_home = "inter_home"
 
         const val rewarded_all = "rewarded_all"
+        const val inter_back = "inter_back"
+        const val collap_home = "collap_home"
+        const val native_listitem_dropdown = "native_listitem_dropdown"
+        const val show_ads = "show_ads"
         const val show_all_ads = "show_all_ads"
 
         const val interval_between_interstitial = "interval_between_interstitial"
@@ -84,6 +89,9 @@ object Constants {
         const val native_intro_full1_2 = "native_intro_full1_2"
         const val inter_intro = "inter_intro"
         const val inter_home = "inter_home"
+        const val inter_back = "inter_back"
+        const val collap_home = "collap_home"
+        const val native_listitem_dropdown = "native_listitem_dropdown"
         const val native_per = "native_per"
         const val resume_wb = "resume_wb"
         const val native_wb = "native_wb"

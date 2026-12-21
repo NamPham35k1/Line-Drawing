@@ -37,6 +37,7 @@ import com.romanticstickers.love.stickers.wasticker.couple.utils.PermissionManag
 import com.romanticstickers.love.stickers.wasticker.couple.R
 import com.romanticstickers.love.stickers.wasticker.couple.databinding.ActivityTutorialBinding
 import com.romanticstickers.love.stickers.wasticker.couple.share_pref.SharePrefApp
+import com.romanticstickers.love.stickers.wasticker.couple.utils.setupCtaZoomAnimation
 import com.vifarmer.ads.lib.organic.TechManager
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -115,11 +116,11 @@ class TutorialActivity : BaseActivity<CommonVM, ActivityTutorialBinding>() {
                 getString(R.string.content_intro_1)
             )
         )
-//        if (Admob.getInstance().checkCondition(this, Constants.RemoteKeys.native_intro_full) ||
-//            Admob.getInstance().checkCondition(this, Constants.RemoteKeys.native_intro_full_2)
-//        ) {
-//            mHelpGuid.add(IntroModel(99, -1, "ads", "ads"))
-//        }
+        if (Admob.getInstance().checkCondition(this, Constants.RemoteKeys.native_intro_full) ||
+            Admob.getInstance().checkCondition(this, Constants.RemoteKeys.native_intro_full_2)
+        ) {
+            mHelpGuid.add(IntroModel(99, -1, "ads", "ads"))
+        }
         mHelpGuid.add(
             IntroModel(
                 2,
@@ -137,11 +138,11 @@ class TutorialActivity : BaseActivity<CommonVM, ActivityTutorialBinding>() {
             )
         )
 
-//        if (Admob.getInstance().checkCondition(this, Constants.RemoteKeys.native_intro_full1) ||
-//            Admob.getInstance().checkCondition(this, Constants.RemoteKeys.native_intro_full1_2)
-//        ) {
-//            mHelpGuid.add(IntroModel(99, -1, "ads1", "ads1"))
-//        }
+        if (Admob.getInstance().checkCondition(this, Constants.RemoteKeys.native_intro_full1) ||
+            Admob.getInstance().checkCondition(this, Constants.RemoteKeys.native_intro_full1_2)
+        ) {
+            mHelpGuid.add(IntroModel(99, -1, "ads1", "ads1"))
+        }
         mHelpGuid.add(
             IntroModel(
                 4,
@@ -301,6 +302,8 @@ class TutorialActivity : BaseActivity<CommonVM, ActivityTutorialBinding>() {
     }
 
     private fun loadNativeIntro() {
+        binding.frAds.setupCtaZoomAnimation()
+
         AdsHelper.loadNative(
             activity = this,
             lifecycleOwner = this,

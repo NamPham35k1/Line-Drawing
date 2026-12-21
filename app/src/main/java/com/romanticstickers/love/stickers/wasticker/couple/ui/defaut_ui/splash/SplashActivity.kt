@@ -28,6 +28,7 @@ import com.vifarmer.ads.lib.admob.AdmobApi
 import com.vifarmer.ads.lib.ads.app_open_ads.AppOpenManager
 import com.vifarmer.ads.lib.ads.splash_ads.AsyncSplash
 import com.vifarmer.ads.lib.callback.AppOpenCallback
+import com.vifarmer.ads.lib.callback.BannerCallback
 import com.vifarmer.ads.lib.callback.InterCallback
 import com.vifarmer.ads.lib.callback.NativeCallback
 import com.vifarmer.ads.lib.update_app.UpdateApplicationManager
@@ -155,35 +156,7 @@ class SplashActivity : BaseActivity<CommonVM, ActivitySplashBinding>() {
         })
 
         if (NetworkUtil.isNetworkActive(this)) {
-            UpdateApplicationManager.getInstance().setUseFlexibleUpdate()
-            appUpdateManager = UpdateApplicationManager.getInstance().checkVersionPlayStore(
-                this,
-                true,
-                false,
-                getString(R.string.new_update_available),
-                getString(R.string.upgrade_now_for_a_smoother_experience_bug_fixes_for_better_performance),
-                getString(R.string.update_now),
-                getString(R.string.no)
-            )
-            installStateUpdatedListener = InstallStateUpdatedListener { state ->
-                if (state.installStatus() == InstallStatus.DOWNLOADING ||
-                    state.installStatus() == InstallStatus.FAILED ||
-                    state.installStatus() == InstallStatus.CANCELED ||
-                    state.installStatus() == InstallStatus.UNKNOWN
-                ) {
-                    Log.d(TAG, "initView: appUpdateManage")
-                    handleAsyncSplashJustOnce()
-                } else if (state.installStatus() == InstallStatus.DOWNLOADED) {
-                    Log.d(TAG, "initView: appUpdateManager_${appUpdateManager}")
-                    Toast.makeText(applicationContext, applicationContext.getString(R.string.updated_and_ready_welcome_back), Toast.LENGTH_SHORT)
-                        .show()
-                    appUpdateManager?.completeUpdate()
-                } else {
-                    Log.d(TAG, "initView: appUpdateManage else")
-                }
-            }
-            Log.d(TAG, "appUpdateManager register. ${appUpdateManager}_${installStateUpdatedListener}")
-            installStateUpdatedListener?.let { appUpdateManager?.registerListener(it) }
+            handleAsyncSplashJustOnce()
         } else {
             val bundle = Bundle()
             bundle.putString(Constants.ScreenKey.SCREEN, Constants.ScreenKey.SPLASH_ACTIVITY)
@@ -220,9 +193,9 @@ class SplashActivity : BaseActivity<CommonVM, ActivitySplashBinding>() {
             AsyncSplash.getInstance().handleAsync(
                 this@SplashActivity, this@SplashActivity, lifecycleScope,
                 onAsyncSplashDone = {
-                    preloadANativeMainLanguage()
-                    preloadANativeClickLanguage()
-                    AsyncSplash.getInstance().setKeyNumberPreloading("number_ad_preload")
+                    loadBannerSettingForTech{
+                        preloadANativeMainLanguage()
+                    }
 
                 },
                 onNoInternetAction = {
@@ -253,6 +226,10 @@ class SplashActivity : BaseActivity<CommonVM, ActivitySplashBinding>() {
             Constants.RemoteKeys.collapse_preview,
             Constants.RemoteKeys.native_all,
             Constants.RemoteKeys.inter_all,
+            Constants.RemoteKeys.inter_home,
+            Constants.RemoteKeys.inter_back,
+            Constants.RemoteKeys.collap_home,
+            Constants.RemoteKeys.native_listitem_dropdown,
             Constants.RemoteKeys.native_pin,
             Constants.RemoteKeys.rewarded_items,
             Constants.RemoteKeys.rewarded_all,
@@ -284,24 +261,36 @@ class SplashActivity : BaseActivity<CommonVM, ActivitySplashBinding>() {
             }, Constants.RemoteKeys.native_language
         )
     }
-    private fun preloadANativeClickLanguage() {
-        Admob.getInstance().loadNativeAds(
+
+    private fun loadBannerSettingForTech(onDone: () -> Unit) {
+        var isDoneCalled = false
+        val safeDone = {
+            if (!isDoneCalled) {
+                isDoneCalled = true
+                onDone()
+            }
+        }
+        Admob.getInstance().loadBannerAds(
             this,
-            AdmobApi.getInstance().getListIDByName(Constants.AdsKey.native_click),
-            object : NativeCallback() {
-                override fun onNativeAdLoaded(nativeAd: NativeAd?) {
-                    super.onNativeAdLoaded(nativeAd)
-                    nativeLanguageClickPreload = nativeAd
+            AdmobApi.getInstance().getListIDByName(Constants.RemoteKeys.banner_setting),
+            binding.frAds,
+            object : BannerCallback() {
+                override fun onAdLoaded() {
+                    super.onAdLoaded()
+                    safeDone()
                 }
 
-                override fun onAdImpression() {
-                    super.onAdImpression()
-                    isShowNativeLanguageClickPreloadAtSplash = true
+                override fun onAdFailedToLoad() {
+                    super.onAdFailedToLoad()
+                    safeDone()
                 }
-            }, Constants.RemoteKeys.native_click
+            },
+            {
+                safeDone()
+            },
+            Constants.RemoteKeys.banner_setting
         )
     }
-
     private fun startNextAct() {
         progressJob?.cancel()
         binding.tvPercent.text = getString(R.string.loading, 99)

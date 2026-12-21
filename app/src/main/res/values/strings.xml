@@ -54,6 +54,8 @@
     <string name="investment">Investment</string>
     <string name="version">Version: %s</string>
     //
+    <string name="ad_install">INSTALL</string>
+
     <string name="tap_to_enable">Tap to enable</string>
     <string name="privacy_display">Privacy Display</string>
     <string name="overlay_opacity">Overlay Opacity</string>

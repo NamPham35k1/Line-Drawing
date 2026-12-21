@@ -18,6 +18,9 @@ import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.util
 import com.romanticstickers.love.stickers.wasticker.couple.utils.PermissionManager
 import com.romanticstickers.love.stickers.wasticker.couple.R
 import com.romanticstickers.love.stickers.wasticker.couple.databinding.ActivityOpenStickerPackBinding
+import com.romanticstickers.love.stickers.wasticker.couple.ads.AdsHelper
+import com.romanticstickers.love.stickers.wasticker.couple.ads.NativeType
+import com.romanticstickers.love.stickers.wasticker.couple.utils.Constants
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
 
@@ -50,8 +53,20 @@ class OpenStickerPackActivity : BaseActivity<CommonVM, ActivityOpenStickerPackBi
         }
 
         binding.icBack.setOnClickListener {
-            onBackPressedDispatcher.onBackPressed()
+            AdsHelper.loadAndShowInter(this, Constants.RemoteKeys.inter_back, Constants.AdsKey.inter_back) {
+                finish()
+            }
         }
+
+        AdsHelper.loadNative(
+            activity = this,
+            lifecycleOwner = this,
+            frAds = binding.frAds,
+            remoteKeyMain = Constants.RemoteKeys.native_listitem_dropdown,
+            adsKeyMain = Constants.AdsKey.native_listitem_dropdown,
+            type = NativeType.NATIVE_LARGE_BELOW,
+            isDropdown = true
+        )
 
         binding.ivPackFavorite.setOnClickListener {
             if (packId.isNotEmpty()) {

@@ -17,6 +17,8 @@ import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.data
 import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.model.StickerTabType
 import com.romanticstickers.love.stickers.wasticker.couple.R
 import com.romanticstickers.love.stickers.wasticker.couple.databinding.FragmentIllustrationBinding
+import com.romanticstickers.love.stickers.wasticker.couple.ads.AdsHelper
+import com.romanticstickers.love.stickers.wasticker.couple.utils.Constants
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
@@ -33,11 +35,13 @@ class IllustrationFragment : BaseFragment<CommonVM, FragmentIllustrationBinding>
 
     override fun initView() {
         forYouAdapter = ForYouStickerAdapter { sticker ->
-            SingleStickerActivity.start(
-                requireContext(),
-                packId = sticker.packId,
-                stickerId = sticker.id
-            )
+            AdsHelper.loadAndShowInter(requireActivity(), Constants.RemoteKeys.inter_home, Constants.AdsKey.inter_home) {
+                SingleStickerActivity.start(
+                    requireContext(),
+                    packId = sticker.packId,
+                    stickerId = sticker.id
+                )
+            }
         }
         binding.rvForYou.apply {
             layoutManager = GridLayoutManager(requireContext(), 2, GridLayoutManager.HORIZONTAL, false)
@@ -46,23 +50,29 @@ class IllustrationFragment : BaseFragment<CommonVM, FragmentIllustrationBinding>
         forYouAdapter.submitList(LoveStickerRepository.forYouStickers)
 
         binding.tvForYouSeeMore.setOnClickListener {
-            ListStickerActivity.start(
-                requireContext(),
-                title = getString(R.string.for_you),
-                tabType = StickerTabType.ILLUSTRATION
-            )
+            AdsHelper.loadAndShowInter(requireActivity(), Constants.RemoteKeys.inter_home, Constants.AdsKey.inter_home) {
+                ListStickerActivity.start(
+                    requireContext(),
+                    title = getString(R.string.for_you),
+                    tabType = StickerTabType.ILLUSTRATION
+                )
+            }
         }
 
         categoryAdapter = CategorySectionAdapter(
             onSeeMoreClick = { section ->
-                ListStickerActivity.start(
-                    requireContext(),
-                    title = section.title,
-                    tabType = section.tabType
-                )
+                AdsHelper.loadAndShowInter(requireActivity(), Constants.RemoteKeys.inter_home, Constants.AdsKey.inter_home) {
+                    ListStickerActivity.start(
+                        requireContext(),
+                        title = section.title,
+                        tabType = section.tabType
+                    )
+                }
             },
             onPackClick = { pack ->
-                OpenStickerPackActivity.start(requireContext(), pack.id)
+                AdsHelper.loadAndShowInter(requireActivity(), Constants.RemoteKeys.inter_home, Constants.AdsKey.inter_home) {
+                    OpenStickerPackActivity.start(requireContext(), pack.id)
+                }
             },
             onFavoriteClick = { pack ->
                 LoveStickerRepository.toggleFavorite(pack.id)

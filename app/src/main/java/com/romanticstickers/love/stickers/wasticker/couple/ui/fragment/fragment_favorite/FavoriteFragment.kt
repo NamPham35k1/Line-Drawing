@@ -11,6 +11,8 @@ import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.Open
 import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.adapter.GridPackAdapter
 import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.data.LoveStickerRepository
 import com.romanticstickers.love.stickers.wasticker.couple.databinding.FragmentFavoriteBinding
+import com.romanticstickers.love.stickers.wasticker.couple.ads.AdsHelper
+import com.romanticstickers.love.stickers.wasticker.couple.utils.Constants
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
@@ -27,7 +29,9 @@ class FavoriteFragment : BaseFragment<CommonVM, FragmentFavoriteBinding>() {
     override fun initView() {
         gridAdapter = GridPackAdapter(
             onPackClick = { pack ->
-                OpenStickerPackActivity.start(requireContext(), pack.id)
+                AdsHelper.loadAndShowInter(requireActivity(), Constants.RemoteKeys.inter_home, Constants.AdsKey.inter_home) {
+                    OpenStickerPackActivity.start(requireContext(), pack.id)
+                }
             },
             onFavoriteClick = { pack ->
                 LoveStickerRepository.toggleFavorite(pack.id)

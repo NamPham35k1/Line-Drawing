@@ -14,6 +14,9 @@ import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.data
 import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.model.StickerTabType
 import com.romanticstickers.love.stickers.wasticker.couple.R
 import com.romanticstickers.love.stickers.wasticker.couple.databinding.ActivityListStickerBinding
+import com.romanticstickers.love.stickers.wasticker.couple.ads.AdsHelper
+import com.romanticstickers.love.stickers.wasticker.couple.ads.NativeType
+import com.romanticstickers.love.stickers.wasticker.couple.utils.Constants
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
@@ -44,6 +47,22 @@ class ListStickerActivity : BaseActivity<CommonVM, ActivityListStickerBinding>()
             onFavoriteClick = { pack ->
                 LoveStickerRepository.toggleFavorite(pack.id)
             }
+        )
+
+        binding.icBack.setOnClickListener {
+            AdsHelper.loadAndShowInter(this, Constants.RemoteKeys.inter_back, Constants.AdsKey.inter_back) {
+                finish()
+            }
+        }
+
+        AdsHelper.loadNative(
+            activity = this,
+            lifecycleOwner = this,
+            frAds = binding.frAds,
+            remoteKeyMain = Constants.RemoteKeys.native_listitem_dropdown,
+            adsKeyMain = Constants.AdsKey.native_listitem_dropdown,
+            type = NativeType.NATIVE_LARGE_BELOW,
+            isDropdown = true
         )
 
         binding.rvPackGrid.apply {

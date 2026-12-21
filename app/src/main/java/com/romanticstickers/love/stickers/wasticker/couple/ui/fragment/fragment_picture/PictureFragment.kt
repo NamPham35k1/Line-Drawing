@@ -13,6 +13,8 @@ import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.adap
 import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.data.LoveStickerRepository
 import com.romanticstickers.love.stickers.wasticker.couple.ui.love_stickers.model.StickerTabType
 import com.romanticstickers.love.stickers.wasticker.couple.databinding.FragmentPictureBinding
+import com.romanticstickers.love.stickers.wasticker.couple.ads.AdsHelper
+import com.romanticstickers.love.stickers.wasticker.couple.utils.Constants
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.launch
@@ -29,14 +31,18 @@ class PictureFragment : BaseFragment<CommonVM, FragmentPictureBinding>() {
     override fun initView() {
         categoryAdapter = CategorySectionAdapter(
             onSeeMoreClick = { section ->
-                ListStickerActivity.start(
-                    requireContext(),
-                    title = section.title,
-                    tabType = section.tabType
-                )
+                AdsHelper.loadAndShowInter(requireActivity(), Constants.RemoteKeys.inter_home, Constants.AdsKey.inter_home) {
+                    ListStickerActivity.start(
+                        requireContext(),
+                        title = section.title,
+                        tabType = section.tabType
+                    )
+                }
             },
             onPackClick = { pack ->
-                OpenStickerPackActivity.start(requireContext(), pack.id)
+                AdsHelper.loadAndShowInter(requireActivity(), Constants.RemoteKeys.inter_home, Constants.AdsKey.inter_home) {
+                    OpenStickerPackActivity.start(requireContext(), pack.id)
+                }
             },
             onFavoriteClick = { pack ->
                 LoveStickerRepository.toggleFavorite(pack.id)

@@ -2,6 +2,7 @@ package com.romanticstickers.love.stickers.wasticker.couple.ui.defaut_ui.languag
 
 import android.content.Context
 import android.content.res.Configuration
+import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
 import android.view.View
@@ -37,6 +38,7 @@ import com.romanticstickers.love.stickers.wasticker.couple.ui.defaut_ui.splash.S
 import com.romanticstickers.love.stickers.wasticker.couple.ui.defaut_ui.splash.SplashActivity.Companion.nativeLanguageMainPreload
 import com.romanticstickers.love.stickers.wasticker.couple.utils.Constants.AdsKey.inter_splash
 import com.romanticstickers.love.stickers.wasticker.couple.utils.Constants.AdsKey.native_intro
+import com.romanticstickers.love.stickers.wasticker.couple.utils.setupCtaZoomAnimation
 import com.vifarmer.ads.lib.ads.inter_ads.InterManager
 import com.vifarmer.ads.lib.organic.TechManager
 import kotlinx.coroutines.delay
@@ -60,14 +62,18 @@ class LanguageStartActivity : BaseActivity<LanguageViewModel, ActivityLanguageBi
 
     override fun createViewModel(): Class<LanguageViewModel> = LanguageViewModel::class.java
 
-    override fun getViewDataBinding(): ActivityLanguageBinding = ActivityLanguageBinding.inflate(layoutInflater)
+    override fun getViewDataBinding(): ActivityLanguageBinding =
+        ActivityLanguageBinding.inflate(layoutInflater)
 
     override fun initView() {
         countOpenSplash = RemoteConfigHelper.getInstance().get_config_long(this, "countOpenSplash")
         if (!RemoteConfigHelper.getInstance().get_config(this, "isLogEventLanguageFO")) {
             EventTrackingHelper.logEvent(this, Constants.TrackingKeys.language_fo_open)
             if (countOpenSplash <= 10) {
-                EventTrackingHelper.logEvent(this, Constants.TrackingKeys.language_fo_open + "_${countOpenSplash}")
+                EventTrackingHelper.logEvent(
+                    this,
+                    Constants.TrackingKeys.language_fo_open + "_${countOpenSplash}"
+                )
                 RemoteConfigHelper.getInstance().set_config(this, "isLogEventLanguageFO", true)
             }
         }
@@ -81,7 +87,10 @@ class LanguageStartActivity : BaseActivity<LanguageViewModel, ActivityLanguageBi
         loadBannerSettingForTech()
         loadNativeLanguage()
     }
-
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        preloadANativeClickLanguage()
+    }
     override fun bindViewModel() {
 
     }
@@ -100,14 +109,23 @@ class LanguageStartActivity : BaseActivity<LanguageViewModel, ActivityLanguageBi
             if (SplashActivity.isShowSplashAds) {
                 if (SplashActivity.isCloseSplashAds) {
                     if (countOpenSplash <= 10 && !isLogEventLanguageUserView && !isPause) {
-                        EventTrackingHelper.logEvent(this@LanguageStartActivity, "language_user_view" + "_${countOpenSplash}")
-                        EventTrackingHelper.logEvent(this@LanguageStartActivity, "language_user_view")
+                        EventTrackingHelper.logEvent(
+                            this@LanguageStartActivity,
+                            "language_user_view" + "_${countOpenSplash}"
+                        )
+                        EventTrackingHelper.logEvent(
+                            this@LanguageStartActivity,
+                            "language_user_view"
+                        )
                         isLogEventLanguageUserView = true
                     }
                 }
             } else {
                 if (countOpenSplash <= 10 && !isLogEventLanguageUserView && !isPause) {
-                    EventTrackingHelper.logEvent(this@LanguageStartActivity, "language_user_view" + "_${countOpenSplash}")
+                    EventTrackingHelper.logEvent(
+                        this@LanguageStartActivity,
+                        "language_user_view" + "_${countOpenSplash}"
+                    )
                     EventTrackingHelper.logEvent(this@LanguageStartActivity, "language_user_view")
                     isLogEventLanguageUserView = true
                 }
@@ -150,11 +168,15 @@ class LanguageStartActivity : BaseActivity<LanguageViewModel, ActivityLanguageBi
                 binding.ivDone.setEnableState(true, R.drawable.ic_tick_off, R.drawable.ic_tick_on)
                 model = it
                 translate((model as LanguageSubModel).isoLanguage)
+                preloadANativeMainIntro()
+
             },
             onClickDropDown = {
                 logDebug(message = "ChekClickLFO: onClickDropDown")
                 nativeManager?.cancelAutoReloadNative()
                 showNativeLanguageClickPreloadAtSplash()
+                preloadANativeMainIntro()
+
             },
             onClickSingleLanguage = {
                 logDebug(message = "ChekClickLFO: onClickSingleLanguage: ${it.languageName}-${it.isoLanguage}")
@@ -163,6 +185,8 @@ class LanguageStartActivity : BaseActivity<LanguageViewModel, ActivityLanguageBi
                 translate((model as LanguageModel).isoLanguage)
                 nativeManager?.cancelAutoReloadNative()
                 showNativeLanguageClickPreloadAtSplash()
+                preloadANativeMainIntro()
+
             }
         )
         binding.rclLanguage.adapter = adapter
@@ -179,29 +203,42 @@ class LanguageStartActivity : BaseActivity<LanguageViewModel, ActivityLanguageBi
             !SplashActivity.isShowNativeLanguageClickPreloadAtSplash &&
             Admob.getInstance().checkCondition(this, Constants.RemoteKeys.native_click)
         ) {
-            val adView: NativeAdView = layoutInflater.inflate(R.layout.native_large_ads_with_button_above, binding.frAds, false) as NativeAdView
+            val adView: NativeAdView = layoutInflater.inflate(
+                R.layout.native_large_ads_with_button_above,
+                binding.frAds,
+                false
+            ) as NativeAdView
             binding.frAds.addView(adView)
-            Admob.getInstance().populateNativeAdView(SplashActivity.nativeLanguageClickPreload, adView)
+            Admob.getInstance()
+                .populateNativeAdView(SplashActivity.nativeLanguageClickPreload, adView)
         }
     }
 
     fun ivDone(v: View) {
-        preloadANativeMainIntro()
         startNextAct()
     }
 
 
     private fun startNextAct() {
         EventTrackingHelper.logEvent(this, Constants.TrackingKeys.language_fo_save_click)
-        if (countOpenSplash < 11) EventTrackingHelper.logEvent(this, "language_fo_save_click_$countOpenSplash")
+        if (countOpenSplash < 11) EventTrackingHelper.logEvent(
+            this,
+            "language_fo_save_click_$countOpenSplash"
+        )
         val editor = getSharedPreferences("MY_PRE", MODE_PRIVATE).edit()
         editor.putBoolean("openLanguage", true)
         editor.apply()
         if (model is LanguageSubModel) {
-            SystemUtil.setPreLanguage(this@LanguageStartActivity, (model as LanguageSubModel).isoLanguage)
+            SystemUtil.setPreLanguage(
+                this@LanguageStartActivity,
+                (model as LanguageSubModel).isoLanguage
+            )
             SystemUtil.setPreLanguageName(this, (model as LanguageSubModel).languageName)
         } else {
-            SystemUtil.setPreLanguage(this@LanguageStartActivity, (model as LanguageModel).isoLanguage)
+            SystemUtil.setPreLanguage(
+                this@LanguageStartActivity,
+                (model as LanguageModel).isoLanguage
+            )
             SystemUtil.setPreLanguageName(this, (model as LanguageModel).languageName)
         }
         SystemUtil.setLocale(this)
@@ -238,7 +275,11 @@ class LanguageStartActivity : BaseActivity<LanguageViewModel, ActivityLanguageBi
 
     private fun showNativeLanguagePreloadAtSplash() {
         if (SplashActivity.nativeLanguageMainPreload != null && !SplashActivity.isShowNativeLanguagePreloadAtSplash) {
-            val adView: NativeAdView = layoutInflater.inflate(R.layout.native_large_ads_with_button_above, binding.frAds, false) as NativeAdView
+            val adView: NativeAdView = layoutInflater.inflate(
+                R.layout.native_large_ads_with_button_above,
+                binding.frAds,
+                false
+            ) as NativeAdView
             binding.frAds.addView(adView)
             Admob.getInstance().populateNativeAdView(nativeLanguageMainPreload, adView)
         }
@@ -263,7 +304,9 @@ class LanguageStartActivity : BaseActivity<LanguageViewModel, ActivityLanguageBi
             )
         }
     }
+
     private fun loadNativeLanguage() {
+        binding.frAds.setupCtaZoomAnimation()
         AdsHelper.loadNative(
             activity = this,
             lifecycleOwner = this,
@@ -273,12 +316,30 @@ class LanguageStartActivity : BaseActivity<LanguageViewModel, ActivityLanguageBi
             type = NativeType.NATIVE_LARGE_ABOVE
         )
     }
+    private fun preloadANativeClickLanguage() {
+        Admob.getInstance().loadNativeAds(
+            this,
+            AdmobApi.getInstance().getListIDByName(Constants.AdsKey.native_click),
+            object : NativeCallback() {
+                override fun onNativeAdLoaded(nativeAd: NativeAd?) {
+                    super.onNativeAdLoaded(nativeAd)
+                    nativeLanguageClickPreload = nativeAd
+                }
 
+                override fun onAdImpression() {
+                    super.onAdImpression()
+                    isShowNativeLanguageClickPreloadAtSplash = true
+                }
+            }, Constants.RemoteKeys.native_click
+        )
+    }
     private fun translate(code: String) {
         val isArabic = code == "ar"
-        window.decorView.layoutDirection = if (isArabic) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
+        window.decorView.layoutDirection =
+            if (isArabic) View.LAYOUT_DIRECTION_RTL else View.LAYOUT_DIRECTION_LTR
 
-        binding.tvHeader.text = getLocalizedString(this, code, R.string.please_select_language_to_continue)
+        binding.tvHeader.text =
+            getLocalizedString(this, code, R.string.please_select_language_to_continue)
         binding.tvLanguage.text = getLocalizedString(this, code, R.string.language)
     }
 }

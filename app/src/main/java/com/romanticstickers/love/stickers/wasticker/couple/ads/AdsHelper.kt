@@ -1,9 +1,11 @@
 package com.romanticstickers.love.stickers.wasticker.couple.ads
 
 import android.app.Activity
+import android.view.View
 import android.widget.FrameLayout
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.LifecycleOwner
+import com.google.android.gms.ads.LoadAdError
 import com.vifarmer.ads.lib.Utils.RemoteConfigHelper
 import com.vifarmer.ads.lib.admob.Admob
 import com.vifarmer.ads.lib.admob.AdmobApi
@@ -12,9 +14,11 @@ import com.vifarmer.ads.lib.callback.InterCallback
 import com.vifarmer.ads.lib.callback.NativeCallback
 import com.vifarmer.ads.lib.callback.RewardedCallback
 import com.google.android.gms.ads.interstitial.InterstitialAd
+import com.google.android.gms.ads.nativead.NativeAd
 import com.romanticstickers.love.stickers.wasticker.couple.ui.defaut_ui.splash.SplashActivity
 import com.romanticstickers.love.stickers.wasticker.couple.utils.Constants
 import com.romanticstickers.love.stickers.wasticker.couple.R
+import com.romanticstickers.love.stickers.wasticker.couple.extention.logDebug
 
 import com.vifarmer.ads.lib.ads.banner_ads.BannerBuilder
 import com.vifarmer.ads.lib.ads.banner_ads.BannerManager
@@ -209,68 +213,130 @@ object AdsHelper {
         adsKeyMain: String = remoteKeyMain,
         adsKeySecondary: String = adsKeyMain,
         callBack: NativeCallback? = null,
-        type: NativeType?
+        type: NativeType?,
+        isDropdown: Boolean = false
     ): NativeManager {
         val idLayoutShimmer: Int
         val idLayoutNative: Int
         val idLayoutNativeMeta: Int
-        when {
-            type == NativeType.NATIVE_LARGE_ABOVE && !TechManager.getInstance().isTech(activity) -> {
-                idLayoutShimmer = R.layout.shimmer_native_large_with_button_above
-                idLayoutNative = R.layout.native_large_ads_with_button_above
-                idLayoutNativeMeta = R.layout.native_large_ads_with_button_above
-            }
 
-            type == NativeType.NATIVE_LARGE_BELOW ||
-                    (TechManager.getInstance().isTech(activity) && type == NativeType.NATIVE_LARGE_ABOVE) -> {
-                idLayoutShimmer = R.layout.shimmer_native_large_with_button_bellow
-                idLayoutNative = R.layout.native_large_ads_with_button_bellow
-                idLayoutNativeMeta = R.layout.native_large_ads_with_button_bellow
-            }
-
-            type == NativeType.NATIVE_SMALL_ABOVE && !TechManager.getInstance().isTech(activity) -> {
-                idLayoutShimmer = R.layout.shimmer_native_small_with_button_above
-                idLayoutNative = R.layout.native_small_ads_with_button_above
-                idLayoutNativeMeta = R.layout.native_small_ads_with_button_above
-            }
-
-            type == NativeType.NATIVE_SMALL_BELOW ||
-                    (TechManager.getInstance().isTech(activity) && type == NativeType.NATIVE_SMALL_ABOVE) -> {
+        if (isDropdown) {
+            if (type == NativeType.NATIVE_SMALL_BELOW || type == NativeType.NATIVE_SMALL_ABOVE) {
                 idLayoutShimmer = R.layout.shimmer_native_small_with_button_bellow
-                idLayoutNative = R.layout.native_small_ads_with_button_bellow
-                idLayoutNativeMeta = R.layout.native_small_ads_with_button_bellow
+                idLayoutNative = R.layout.native_small_ads_with_button_bellow_dropdown
+                idLayoutNativeMeta = R.layout.native_small_ads_with_button_bellow_dropdown
+            } else {
+                idLayoutShimmer = R.layout.shimmer_native_large_with_button_bellow
+                idLayoutNative = R.layout.native_large_ads_with_button_bellow_dropdown
+                idLayoutNativeMeta = R.layout.native_large_ads_with_button_bellow_dropdown
             }
+        } else {
+            when {
+                type == NativeType.NATIVE_LARGE_ABOVE && !TechManager.getInstance().isTech(activity) -> {
+                    idLayoutShimmer = R.layout.shimmer_native_large_with_button_above
+                    idLayoutNative = R.layout.native_large_ads_with_button_above
+                    idLayoutNativeMeta = R.layout.native_large_ads_with_button_above
+                }
 
-            else -> {
-                idLayoutShimmer = R.layout.shimmer_native_super_small
-                idLayoutNative = R.layout.native_small_ads_meta
-                idLayoutNativeMeta = R.layout.native_small_ads_meta
+                type == NativeType.NATIVE_LARGE_BELOW ||
+                        (TechManager.getInstance().isTech(activity) && type == NativeType.NATIVE_LARGE_ABOVE) -> {
+                    idLayoutShimmer = R.layout.shimmer_native_large_with_button_bellow
+                    idLayoutNative = R.layout.native_large_ads_with_button_bellow
+                    idLayoutNativeMeta = R.layout.native_large_ads_with_button_bellow
+                }
+
+                type == NativeType.NATIVE_SMALL_ABOVE && !TechManager.getInstance().isTech(activity) -> {
+                    idLayoutShimmer = R.layout.shimmer_native_small_with_button_above
+                    idLayoutNative = R.layout.native_small_ads_with_button_above
+                    idLayoutNativeMeta = R.layout.native_small_ads_with_button_above
+                }
+
+                type == NativeType.NATIVE_SMALL_BELOW ||
+                        (TechManager.getInstance().isTech(activity) && type == NativeType.NATIVE_SMALL_ABOVE) -> {
+                    idLayoutShimmer = R.layout.shimmer_native_small_with_button_bellow
+                    idLayoutNative = R.layout.native_small_ads_with_button_bellow
+                    idLayoutNativeMeta = R.layout.native_small_ads_with_button_bellow
+                }
+
+                else -> {
+                    idLayoutShimmer = R.layout.shimmer_native_super_small
+                    idLayoutNative = R.layout.native_small_ads_meta
+                    idLayoutNativeMeta = R.layout.native_small_ads_meta
+                }
             }
         }
-        val nativeBuilder = NativeBuilder(
-            activity,
-            frAds,
-            idLayoutShimmer,
-            idLayoutNative,
-            idLayoutNativeMeta,
-            true
-        )
+        val nativeBuilder =
+            NativeBuilder(activity, frAds, idLayoutShimmer, idLayoutNative, idLayoutNativeMeta, true)
         nativeBuilder.setListIdAdMain(AdmobApi.getInstance().getListIDByName(adsKeyMain))
         //set secondary list id ads if load double native
         nativeBuilder.setListIdAdSecondary(AdmobApi.getInstance().getListIDByName(adsKeySecondary))
-        if (callBack != null) {
-            nativeBuilder.callback = callBack
+
+        val nativeManager =
+            NativeManager(activity, lifecycleOwner, nativeBuilder, remoteKeyMain, remoteKeySecondary)
+
+        nativeBuilder.callback = object : NativeCallback() {
+            override fun onNativeAdLoaded(nativeAd: NativeAd?) {
+                super.onNativeAdLoaded(nativeAd)
+                if (isDropdown) {
+                    frAds.visibility = View.VISIBLE
+                    setupDropdownClick(activity, frAds, nativeManager)
+                }
+                callBack?.onNativeAdLoaded(nativeAd)
+            }
+
+            override fun onAdFailedToLoad(error: LoadAdError?) {
+                super.onAdFailedToLoad(error)
+                callBack?.onAdFailedToLoad(error)
+            }
         }
-        val nativeManager = NativeManager(activity, lifecycleOwner, nativeBuilder, remoteKeyMain, remoteKeySecondary)
+
         nativeManager.timeOutCallAds = 12000
         nativeManager.setIntervalReloadNative(
-            RemoteConfigHelper.getInstance().get_config_long(activity, Constants.RemoteKeys.interval_reload_native) * 1000
+            RemoteConfigHelper.getInstance()
+                .get_config_long(activity, Constants.RemoteKeys.interval_reload_native) * 1000
         )
         nativeManager.setAlwaysReloadOnResume(true)
+
+        if (isDropdown) {
+            setupDropdownClick(activity, frAds, nativeManager)
+        }
+
         return nativeManager
 
     }
+    private fun setupDropdownClick(activity: Activity, frAds: FrameLayout, manager: NativeManager?) {
+        val dropDownViews = ArrayList<View>()
+        fun findDropDownViews(view: View) {
+            if (view.id == R.id.icDropDown) {
+                dropDownViews.add(view)
+            }
+            if (view is android.view.ViewGroup) {
+                for (i in 0 until view.childCount) {
+                    findDropDownViews(view.getChildAt(i))
+                }
+            }
+        }
+        findDropDownViews(frAds)
 
+        for (dropDown in dropDownViews) {
+            dropDown.setOnClickListener {
+                val isTurnOffAd = RemoteConfigHelper.getInstance().get_config(activity, Constants.RemoteKeys.click_dropdown_native)
+                if (isTurnOffAd) {
+                    logDebug(message = "CLICK_DROPDOWN: isTurnOffAd")
+                    frAds.visibility = View.GONE
+                } else {
+                    val ctaView = frAds.findViewById<View>(R.id.ad_call_to_action)
+                    if (ctaView != null) {
+                        logDebug(message = "CLICK_DROPDOWN: ad_call_to_action")
+                        ctaView.performClick()
+                    } else {
+                        logDebug(message = "CLICK_DROPDOWN: nativeAds")
+                        frAds.findViewById<View>(R.id.nativeAds)?.performClick()
+                    }
+                }
+            }
+        }
+    }
     fun loadNativeBanner(
         activity: AppCompatActivity,
         frAds: FrameLayout,
