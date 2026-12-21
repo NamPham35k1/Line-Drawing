@@ -1,13 +1,13 @@
 {
   "project_info": {
-    "project_number": "695243141872",
-    "project_id": "app31-loan-vip",
-    "storage_bucket": "app31-loan-vip.firebasestorage.app"
+    "project_number": "370591421761",
+    "project_id": "app84-love-stickers",
+    "storage_bucket": "app84-love-stickers.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:695243141872:android:11a17d64b9ca982ed20835",
+        "mobilesdk_app_id": "1:370591421761:android:fc7f35335c6d3d6c4dbdc0",
         "android_client_info": {
           "package_name": "com.romanticstickers.love.stickers.wasticker.couple"
         }
@@ -15,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAK84oGLCvMBSGVUWXLtMM7_rVFhYjKaxg"
+          "current_key": "AIzaSyBuo9M0XDzG6ChYDDHSR9JkzIrgd0tYfvE"
         }
       ],
       "services": {

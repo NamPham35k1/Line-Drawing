@@ -11,6 +11,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.RecyclerView
 import androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback
+import com.google.android.gms.ads.interstitial.InterstitialAd
 import com.vifarmer.ads.lib.Utils.EventTrackingHelper
 import com.vifarmer.ads.lib.Utils.RemoteConfigHelper
 import com.vifarmer.ads.lib.admob.Admob
@@ -35,9 +36,11 @@ import com.romanticstickers.love.stickers.wasticker.couple.ui.feature.main.MainA
 import com.romanticstickers.love.stickers.wasticker.couple.utils.Constants
 import com.romanticstickers.love.stickers.wasticker.couple.utils.PermissionManager
 import com.romanticstickers.love.stickers.wasticker.couple.R
+import com.romanticstickers.love.stickers.wasticker.couple.ads.AdsHelper.loadAndShowInter
 import com.romanticstickers.love.stickers.wasticker.couple.databinding.ActivityTutorialBinding
 import com.romanticstickers.love.stickers.wasticker.couple.share_pref.SharePrefApp
 import com.romanticstickers.love.stickers.wasticker.couple.utils.setupCtaZoomAnimation
+import com.vifarmer.ads.lib.callback.InterCallback
 import com.vifarmer.ads.lib.organic.TechManager
 import dagger.hilt.android.AndroidEntryPoint
 import javax.inject.Inject
@@ -48,6 +51,9 @@ class TutorialActivity : BaseActivity<CommonVM, ActivityTutorialBinding>() {
     private val mHelpGuid: ArrayList<IntroModel> = ArrayList()
     private var countOpenSplash = 1L
     private var isFirst = true
+    private var isPreloadInterIntro = false
+    private var interstitialAdIntro: InterstitialAd? = null
+
     private var isPause = false
 
     companion object {
@@ -214,31 +220,21 @@ class TutorialActivity : BaseActivity<CommonVM, ActivityTutorialBinding>() {
         val ratingAppear = sharePrefApp.countRatingAppear
         if (!SharePrefUtils.isRated(this) && (ratingAppear == 2 || ratingAppear == 5 || ratingAppear == 9)) {
             showRatingDialog {
-                showInter()
+                loadAndShowInter(this,Constants.AdsKey.inter_intro, Constants.RemoteKeys.inter_intro) {
+                    showInter()
+                }
             }
         } else {
-            showInter()
+            loadAndShowInter(this,Constants.AdsKey.inter_intro, Constants.RemoteKeys.inter_intro) {
+                showInter()
+            }
         }
 
     }
 
     private fun showInter() {
-        AdsHelper.showInterPreload(
-            this,
-            Constants.AdsKey.inter_intro,
-            Constants.RemoteKeys.inter_intro,
-            onNextAction = {
-                startNextAct()
+        startNextAct()
 
-            },
-            onImpression = {
-                InterstitialAdPreloader.destroy(
-                    AdmobApi.getInstance().getListIDByName(
-                        Constants.AdsKey.inter_intro,
-                    )[0]
-                )
-            }
-        )
     }
 
     private fun startNextAct() {
@@ -299,6 +295,11 @@ class TutorialActivity : BaseActivity<CommonVM, ActivityTutorialBinding>() {
             binding.llBottom.visible()
             binding.rlBottom.visible()
         }
+        if (mHelpGuid[position].position == 2) {
+            if (interstitialAdIntro==null) {
+                preloadInterIntro()
+            }
+        }
     }
 
     private fun loadNativeIntro() {
@@ -314,7 +315,27 @@ class TutorialActivity : BaseActivity<CommonVM, ActivityTutorialBinding>() {
         )
     }
 
+    private fun preloadInterIntro() {
+        if(isPreloadInterIntro){
+            return
+        }
+        isPreloadInterIntro = true
+        Admob.getInstance().loadInterAds(
+            this,
+            AdmobApi.getInstance().getListIDByName(Constants.RemoteKeys.inter_intro),
+            object : InterCallback() {
+                override fun onAdLoaded(interstitialAd: InterstitialAd?) {
+                    super.onAdLoaded(interstitialAd)
+                    interstitialAdIntro = interstitialAd
+                }
 
+                override fun onAdFailedToLoad() {
+                    super.onAdFailedToLoad()
+                }
+            },
+            Constants.RemoteKeys.inter_intro
+        )
+    }
     private fun showRatingDialog(onRating: () -> Unit) {
         val ratingDialog = RatingDialog(this)
         ratingDialog.setCancelable(false)

@@ -175,8 +175,8 @@ abstract class BaseActivity<VM : ViewModel, T : ViewBinding> : AppCompatActivity
     }
 
     private fun baseView() {
-        val icBack = binding.root.findViewById<View>(R.id.icBack)
-        icBack?.tap { finish() }
+//        val icBack = binding.root.findViewById<View>(R.id.icBack)
+//        icBack?.tap { finish() }
 //        val onBackPressedCallback = object : OnBackPressedCallback(true) {
 //            override fun handleOnBackPressed() {
 //                onBackPressCustom()

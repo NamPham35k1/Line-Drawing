@@ -20,6 +20,7 @@ import com.romanticstickers.love.stickers.wasticker.couple.R
 import com.romanticstickers.love.stickers.wasticker.couple.databinding.ActivityOpenStickerPackBinding
 import com.romanticstickers.love.stickers.wasticker.couple.ads.AdsHelper
 import com.romanticstickers.love.stickers.wasticker.couple.ads.NativeType
+import com.romanticstickers.love.stickers.wasticker.couple.extention.logDebug
 import com.romanticstickers.love.stickers.wasticker.couple.utils.Constants
 import dagger.hilt.android.AndroidEntryPoint
 import kotlinx.coroutines.launch
@@ -55,6 +56,7 @@ class OpenStickerPackActivity : BaseActivity<CommonVM, ActivityOpenStickerPackBi
         binding.icBack.setOnClickListener {
             AdsHelper.loadAndShowInter(this, Constants.RemoteKeys.inter_back, Constants.AdsKey.inter_back) {
                 finish()
+                logDebug("backInter","nampt")
             }
         }
 

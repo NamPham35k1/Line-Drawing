@@ -136,25 +136,6 @@ class SplashActivity : BaseActivity<CommonVM, ActivitySplashBinding>() {
         RemoteConfigHelper.getInstance().set_config_long_commit(this, "countOpenSplash", countOpenSplash)
         RemoteConfigHelper.getInstance().set_config_commit(this, "isLogEventLanguageFO", false)
 
-        UpdateApplicationManager.getInstance().init(this, object : UpdateApplicationManager.IonUpdateApplication {
-            override fun onUpdateApplicationFail() {
-                toast(getString(R.string.update_application_fail))
-                handleAsyncSplashJustOnce()
-            }
-
-            override fun onUpdateApplicationSuccess() {
-
-            }
-
-            override fun onMustNotUpdateApplication() {
-                handleAsyncSplashJustOnce()
-            }
-
-            override fun requestUpdateFail() {
-                handleAsyncSplashJustOnce()
-            }
-        })
-
         if (NetworkUtil.isNetworkActive(this)) {
             handleAsyncSplashJustOnce()
         } else {
@@ -210,20 +191,13 @@ class SplashActivity : BaseActivity<CommonVM, ActivitySplashBinding>() {
     private fun addListTurnOffRemoteKeys(): MutableList<String> {
         return mutableListOf(
             Constants.RemoteKeys.native_language,
-            Constants.RemoteKeys.native_language_2,
             Constants.RemoteKeys.native_intro,
-            Constants.RemoteKeys.native_intro_2,
             Constants.RemoteKeys.native_intro_full,
-            Constants.RemoteKeys.native_intro_full_2,
             Constants.RemoteKeys.native_intro_full1,
-            Constants.RemoteKeys.native_intro_full1_2,
             Constants.RemoteKeys.inter_intro,
             Constants.RemoteKeys.native_per,
             Constants.RemoteKeys.resume_wb,
             Constants.RemoteKeys.native_wb,
-            Constants.RemoteKeys.native_popup,
-            Constants.RemoteKeys.collapse_banner,
-            Constants.RemoteKeys.collapse_preview,
             Constants.RemoteKeys.native_all,
             Constants.RemoteKeys.inter_all,
             Constants.RemoteKeys.inter_home,

@@ -82,10 +82,42 @@ object AdsHelper {
         adsKey: String = remoteKey,
         onNextAction: () -> Unit
     ) {
+        val tag = "InterDebug"
+        android.util.Log.d(
+            tag,
+            "[$remoteKey] request. adsKey=$adsKey, checkCondition=${Admob.getInstance().checkCondition(activity, remoteKey)}, " +
+                    "listIds=${AdmobApi.getInstance().getListIDByName(adsKey)}"
+        )
         InterManager.loadAndShowInterAds(activity, adsKey, remoteKey, object : InterCallback() {
             override fun onNextAction() {
                 super.onNextAction()
+                android.util.Log.d(tag, "[$remoteKey] onNextAction")
                 onNextAction.invoke()
+            }
+
+            override fun onAdLoaded(interstitialAd: InterstitialAd?) {
+                super.onAdLoaded(interstitialAd)
+                android.util.Log.d(tag, "[$remoteKey] onAdLoaded")
+            }
+
+            override fun onAdFailedToLoad() {
+                super.onAdFailedToLoad()
+                android.util.Log.d(tag, "[$remoteKey] onAdFailedToLoad")
+            }
+
+            override fun onAdShowedFullScreenContent() {
+                super.onAdShowedFullScreenContent()
+                android.util.Log.d(tag, "[$remoteKey] onAdShowedFullScreenContent")
+            }
+
+            override fun onAdFailedToShowFullScreenContent() {
+                super.onAdFailedToShowFullScreenContent()
+                android.util.Log.d(tag, "[$remoteKey] onAdFailedToShowFullScreenContent")
+            }
+
+            override fun onAdDismissedFullScreenContent() {
+                super.onAdDismissedFullScreenContent()
+                android.util.Log.d(tag, "[$remoteKey] onAdDismissedFullScreenContent")
             }
         })
     }

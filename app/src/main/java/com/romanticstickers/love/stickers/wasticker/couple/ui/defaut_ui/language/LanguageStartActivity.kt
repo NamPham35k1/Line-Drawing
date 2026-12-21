@@ -84,7 +84,6 @@ class LanguageStartActivity : BaseActivity<LanguageViewModel, ActivityLanguageBi
             onBackPressCustom()
         }
         setUpListLang()
-        loadBannerSettingForTech()
         loadNativeLanguage()
     }
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -259,19 +258,6 @@ class LanguageStartActivity : BaseActivity<LanguageViewModel, ActivityLanguageBi
         val localizedContext = context.createConfigurationContext(config)
         return localizedContext.resources.getString(resId)
     }
-
-    //ads
-    private fun loadBannerSettingForTech() {
-        Admob.getInstance().loadBannerAds(
-            this,
-            AdmobApi.getInstance().getListIDByName(Constants.AdsKey.banner_setting),
-            binding.bannerSetting,
-            object : BannerCallback() {},
-            {},
-            Constants.RemoteKeys.banner_setting
-        )
-    }
-
 
     private fun showNativeLanguagePreloadAtSplash() {
         if (SplashActivity.nativeLanguageMainPreload != null && !SplashActivity.isShowNativeLanguagePreloadAtSplash) {
