@@ -14,6 +14,7 @@ import androidx.activity.OnBackPressedCallback
 import androidx.activity.addCallback
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
@@ -68,8 +69,13 @@ abstract class BaseActivity<VM : ViewModel, T : ViewBinding> : AppCompatActivity
         viewModel = ViewModelProvider(this, ViewModelFactory.Factory)[createViewModel()]
 
           networkReceiver = NetworkReceiver {
+              if (isFinishing || isDestroyed) return@NetworkReceiver
               if (!it) {
-                  showActivityCustom(NoInternetActivity::class.java, null)
+                  // Only the activity on screen may open NoInternet (avoid stacking one per
+                  // activity in the back stack, and NoInternet re-launching itself).
+                  if (this !is NoInternetActivity && lifecycle.currentState.isAtLeast(Lifecycle.State.RESUMED)) {
+                      showActivityCustom(NoInternetActivity::class.java, null)
+                  }
               } else {
                   if (this is NoInternetActivity && intent?.extras?.getString(Constants.ScreenKey.SCREEN) != Constants.ScreenKey.SPLASH_ACTIVITY) {
                       finish()

@@ -33,6 +33,8 @@ class PermissionActivity : BaseActivity<CommonVM, ActivityPermissionBinding>() {
 
     override fun initView() {
         EventTrackingHelper.logEvent(this, Constants.TrackingKeys.permission_open)
+        // Only show the permission screen on the first launch
+        sharePrefApp.isFirstOpenApp = false
         binding.frAds.setupCtaZoomAnimation()
 
         AdsHelper.loadNative(
