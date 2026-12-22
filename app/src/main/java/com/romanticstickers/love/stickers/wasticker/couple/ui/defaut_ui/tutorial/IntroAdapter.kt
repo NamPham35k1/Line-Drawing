@@ -34,9 +34,7 @@ class IntroAdapter(
 
     init {
         loadNativeIntroFull(Constants.RemoteKeys.native_intro_full, Constants.RemoteKeys.native_intro_full)
-        loadNativeIntroFull(Constants.RemoteKeys.native_intro_full_2, Constants.RemoteKeys.native_intro_full_2)
         loadNativeIntroFull1(Constants.RemoteKeys.native_intro_full1, Constants.RemoteKeys.native_intro_full1)
-        loadNativeIntroFull1(Constants.RemoteKeys.native_intro_full1_2, Constants.RemoteKeys.native_intro_full1_2)
     }
 
     private fun loadNativeIntroFull(adsKey: String, remoteKey: String) {

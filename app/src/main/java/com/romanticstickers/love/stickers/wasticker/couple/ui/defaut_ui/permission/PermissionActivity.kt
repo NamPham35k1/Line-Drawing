@@ -20,7 +20,9 @@ import com.romanticstickers.love.stickers.wasticker.couple.databinding.ActivityP
 import com.romanticstickers.love.stickers.wasticker.couple.utils.setupCtaZoomAnimation
 import com.vifarmer.ads.lib.Utils.EventTrackingHelper
 import com.vifarmer.ads.lib.ads.app_open_ads.AppOpenManager
+import dagger.hilt.android.AndroidEntryPoint
 
+@AndroidEntryPoint
 class PermissionActivity : BaseActivity<CommonVM, ActivityPermissionBinding>() {
 
     private lateinit var perStorageLauncher: ActivityResultLauncher<String>
@@ -42,7 +44,7 @@ class PermissionActivity : BaseActivity<CommonVM, ActivityPermissionBinding>() {
             this,
             frAds = binding.frAds,
             remoteKeyMain = Constants.RemoteKeys.native_per,
-            remoteKeySecondary = Constants.RemoteKeys.native_per,
+            adsKeyMain =Constants.RemoteKeys.native_per ,
             type = NativeType.NATIVE_LARGE_ABOVE
         )
 

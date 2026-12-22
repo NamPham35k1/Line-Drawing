@@ -167,13 +167,10 @@
             android:id="@+id/tv_continue"
             android:layout_width="match_parent"
             android:layout_height="48dp"
-            android:layout_marginHorizontal="16dp"
-            android:layout_marginBottom="@dimen/_10sdp"
-            android:background="@drawable/bg_love_btn_pink"
             android:fontFamily="@font/poppins_semi_bold"
             android:gravity="center"
             android:text="@string/_continue"
-            android:textColor="@color/white"
+            android:textColor="@color/black"
             android:textSize="16sp" />
 
         <FrameLayout

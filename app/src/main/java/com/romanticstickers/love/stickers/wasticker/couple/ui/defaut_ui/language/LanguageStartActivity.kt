@@ -144,7 +144,8 @@ class LanguageStartActivity : BaseActivity<LanguageViewModel, ActivityLanguageBi
             lifecycleOwner = this,
             frAds = binding.frAds,
             remoteKeyMain = Constants.RemoteKeys.native_language,
-            remoteKeySecondary = Constants.RemoteKeys.native_language_2,
+            adsKeyMain = Constants.AdsKey.native_language,
+            adsKeySecondary =Constants.AdsKey.native_language_2 ,
             type = NativeType.NATIVE_LARGE_ABOVE
         )
 
@@ -298,7 +299,8 @@ class LanguageStartActivity : BaseActivity<LanguageViewModel, ActivityLanguageBi
             lifecycleOwner = this,
             frAds = binding.frAds,
             remoteKeyMain = Constants.RemoteKeys.native_language,
-            remoteKeySecondary = Constants.RemoteKeys.native_language_2,
+            adsKeyMain = Constants.AdsKey.native_language,
+            adsKeySecondary = Constants.AdsKey.native_language_2,
             type = NativeType.NATIVE_LARGE_ABOVE
         )
     }

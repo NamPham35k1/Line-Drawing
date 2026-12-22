@@ -204,9 +204,6 @@ class SplashActivity : BaseActivity<CommonVM, ActivitySplashBinding>() {
             Constants.RemoteKeys.inter_back,
             Constants.RemoteKeys.collap_home,
             Constants.RemoteKeys.native_listitem_dropdown,
-            Constants.RemoteKeys.native_pin,
-            Constants.RemoteKeys.rewarded_items,
-            Constants.RemoteKeys.rewarded_all,
         )
     }
 

@@ -122,8 +122,7 @@ class TutorialActivity : BaseActivity<CommonVM, ActivityTutorialBinding>() {
                 getString(R.string.content_intro_1)
             )
         )
-        if (Admob.getInstance().checkCondition(this, Constants.RemoteKeys.native_intro_full) ||
-            Admob.getInstance().checkCondition(this, Constants.RemoteKeys.native_intro_full_2)
+        if (Admob.getInstance().checkCondition(this, Constants.RemoteKeys.native_intro_full)
         ) {
             mHelpGuid.add(IntroModel(99, -1, "ads", "ads"))
         }
@@ -144,8 +143,7 @@ class TutorialActivity : BaseActivity<CommonVM, ActivityTutorialBinding>() {
             )
         )
 
-        if (Admob.getInstance().checkCondition(this, Constants.RemoteKeys.native_intro_full1) ||
-            Admob.getInstance().checkCondition(this, Constants.RemoteKeys.native_intro_full1_2)
+        if (Admob.getInstance().checkCondition(this, Constants.RemoteKeys.native_intro_full1)
         ) {
             mHelpGuid.add(IntroModel(99, -1, "ads1", "ads1"))
         }
@@ -310,7 +308,8 @@ class TutorialActivity : BaseActivity<CommonVM, ActivityTutorialBinding>() {
             lifecycleOwner = this,
             frAds = binding.frAds,
             remoteKeyMain = Constants.RemoteKeys.native_intro,
-            remoteKeySecondary = Constants.RemoteKeys.native_intro_2,
+            adsKeyMain =  Constants.AdsKey.native_intro,
+            adsKeySecondary = Constants.AdsKey.native_intro_2,
             type = NativeType.NATIVE_SMALL_ABOVE
         )
     }
