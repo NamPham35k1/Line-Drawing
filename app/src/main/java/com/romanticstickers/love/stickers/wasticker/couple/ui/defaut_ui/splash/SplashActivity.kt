@@ -40,6 +40,7 @@ class SplashActivity : BaseActivity<CommonVM, ActivitySplashBinding>() {
     private val TAG = "SplashActivity"
     private var jsonIdAdsDefault = ""
     private var isHandleAsyncSplash = false
+    private var isNextActStarted = false
     private var countOpenSplash = 1L
 
     private var progressJob: Job? = null
@@ -186,6 +187,7 @@ class SplashActivity : BaseActivity<CommonVM, ActivitySplashBinding>() {
             Constants.RemoteKeys.native_intro,
             Constants.RemoteKeys.native_intro_full,
             Constants.RemoteKeys.native_intro_full1,
+            Constants.RemoteKeys.native_click,
             Constants.RemoteKeys.inter_intro,
             Constants.RemoteKeys.native_per,
             Constants.RemoteKeys.resume_wb,
@@ -255,6 +257,10 @@ class SplashActivity : BaseActivity<CommonVM, ActivitySplashBinding>() {
         )
     }
     private fun startNextAct() {
+        // The ads lib can fire onNextAction late (timeout, no-internet, stale callback) even after
+        // this Splash is gone; without this guard it opens Language on top of whatever screen is showing.
+        if (isNextActStarted || isFinishing || isDestroyed) return
+        isNextActStarted = true
         progressJob?.cancel()
         binding.tvPercent.text = getString(R.string.loading, 99)
         binding.progressIndicator.progress = 99
