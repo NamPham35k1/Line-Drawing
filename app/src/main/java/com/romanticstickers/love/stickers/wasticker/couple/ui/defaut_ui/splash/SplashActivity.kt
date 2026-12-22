@@ -159,18 +159,10 @@ class SplashActivity : BaseActivity<CommonVM, ActivitySplashBinding>() {
             //Test TechManager
             AsyncSplash.getInstance().setDebug(true) //Production set to false
             AsyncSplash.getInstance().setAsyncSplashAds()
-            //AsyncSplash.getInstance().setLoadAndShowIdInterAdSplashAsync() //Nếu request load đồng thời inter_splash va inter_splash_high
             AsyncSplash.getInstance().setListTurnOffRemoteKeys(addListTurnOffRemoteKeys())
-            //Case without welcome back
-//            AsyncSplash.getInstance().setInitResumeAdsNormal()
             //Case welcome back above ads resume
             AsyncSplash.getInstance().setInitWelcomeBackAboveResumeAds(WelcomeBackActivity::class.java)
             //Case welcome back below ads resume
-            AsyncSplash.getInstance().setUseAdPreloading(true)
-
-//            AsyncSplash.getInstance().setInitWelcomeBackBelowResumeAds(WelcomeBackActivity::class.java)
-            //If app use billing IAP
-//            AsyncSplash.getInstance().setUseBilling(arrayListOf())
             AsyncSplash.getInstance().handleAsync(
                 this@SplashActivity, this@SplashActivity, lifecycleScope,
                 onAsyncSplashDone = {
