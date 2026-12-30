@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- soft orange glow around the selected card -->
+    <item android:bottom="-5dp" android:left="-5dp" android:right="-5dp" android:top="-3dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#22FF941D" />
+            <corners android:radius="20dp" />
+        </shape>
+    </item>
+    <item android:top="2dp" android:bottom="-2dp">
+        <shape android:shape="rectangle">
+            <solid android:color="#DEE67214" />
+            <corners android:radius="15dp" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:centerColor="#FF09102B"
+                android:endColor="#FF2F2140"
+                android:startColor="#FF19254F" />
+            <corners android:radius="15dp" />
+            <stroke android:width="2dp" android:color="#FFFF6C3D" />
+        </shape>
+    </item>
+</layer-list>

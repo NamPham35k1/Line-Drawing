@@ -17,15 +17,15 @@ android {
         applicationId "com.romanticstickers.love.stickers.wasticker.couple"
         minSdk 24
         targetSdk 36
-        versionCode 101
-        versionName "1.0.1"
+        versionCode 100
+        versionName "1.0.0"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
         def formattedDate = new Date().format('MM.dd.yyyy')
 
 
-        archivesBaseName = "APP84_Love_Stickers_${versionName}_${formattedDate}"
+        archivesBaseName = "App94_Line_Drawing_${versionName}_${formattedDate}"
     }
 
     lint {

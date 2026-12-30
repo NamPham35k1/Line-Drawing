@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="b3_result_message" tools:ignore="MissingTranslation">You completed the shape!</string>
+    <string name="b3_level_complete" tools:ignore="MissingTranslation">Level complete!</string>
+</resources>

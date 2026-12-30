@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <!-- 156 x 182 dp card from Figma "Daily / Day": layers are 3x PNG exports (bleed for shadows draws outside) -->
+    <FrameLayout
+        android:id="@+id/card"
+        android:layout_width="156dp"
+        android:layout_height="182dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="8dp"
+        android:layout_marginBottom="8dp"
+        android:clipChildren="false"
+        android:clipToPadding="false">
+
+        <View
+            android:id="@+id/bg"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/dc3_card_lk" />
+
+        <com.romanticstickers.love.stickers.wasticker.couple.custome_view.LevelThumbView
+            android:id="@+id/thumb"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_gravity="top|center_horizontal"
+            android:layout_marginTop="39dp" />
+
+        <TextView
+            android:id="@+id/tvDay"
+            android:layout_width="94dp"
+            android:layout_height="27dp"
+            android:layout_marginStart="15dp"
+            android:layout_marginTop="10dp"
+            android:fontFamily="@font/luckiest_guy_regular"
+            android:includeFontPadding="false"
+            android:shadowColor="#FF101B4D"
+            android:shadowDy="2"
+            android:shadowRadius="1"
+            android:textColor="#FFDCE9FF"
+            android:textSize="21sp"
+            tools:text="Day 3" />
+
+        <ImageView
+            android:id="@+id/ivState"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="115.3dp"
+            android:layout_marginTop="7.5dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/dc3_ic_lock" />
+
+        <ImageView
+            android:id="@+id/ivCheck"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="117.7dp"
+            android:layout_marginTop="13.7dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/dc3_ic_check"
+            android:visibility="gone" />
+
+        <TextView
+            android:id="@+id/tvStatus"
+            android:layout_width="match_parent"
+            android:layout_height="22dp"
+            android:layout_gravity="top"
+            android:layout_marginTop="142dp"
+            android:fontFamily="@font/nunito_black"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:shadowColor="#CC101638"
+            android:shadowDy="1"
+            android:shadowRadius="2"
+            android:textColor="#FFC9DAFA"
+            android:textSize="16sp"
+            tools:text="Locked" />
+
+        <ImageView
+            android:id="@+id/ivPlay"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="130dp"
+            android:contentDescription="@string/dc_play"
+            android:src="@drawable/dc3_btn_play"
+            android:visibility="gone" />
+    </FrameLayout>
+</FrameLayout>

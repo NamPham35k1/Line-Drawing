@@ -1,0 +1,158 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFF8EEDB"
+    android:fitsSystemWindows="true">
+
+    <TextView
+        android:id="@+id/tvCoins"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/bg_rope_pill"
+        android:drawableStart="@drawable/ic_rope_coin"
+        android:drawablePadding="6dp"
+        android:gravity="center_vertical"
+        android:minWidth="84dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="14dp"
+        android:textColor="#FF5A3A1A"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="30" />
+
+    <TextView
+        android:id="@+id/tvLevel"
+        android:layout_width="wrap_content"
+        android:layout_height="40dp"
+        android:background="@drawable/bg_rope_pill"
+        android:gravity="center"
+        android:minWidth="110dp"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:textColor="#FF5A3A1A"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        app:layout_constraintBottom_toBottomOf="@id/tvCoins"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tvCoins"
+        tools:text="Level 2" />
+
+    <ImageView
+        android:id="@+id/btnRestart"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginEnd="12dp"
+        android:background="@drawable/bg_rope_btn_round"
+        android:contentDescription="@string/rope_restart"
+        android:padding="11dp"
+        android:src="@drawable/ic_rope_restart"
+        app:layout_constraintBottom_toBottomOf="@id/tvCoins"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="@id/tvCoins" />
+
+    <ImageView
+        android:id="@+id/btnUndo"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/bg_rope_btn_round"
+        android:contentDescription="@string/rope_undo"
+        android:padding="11dp"
+        android:src="@drawable/ic_rope_undo"
+        app:layout_constraintBottom_toBottomOf="@id/tvCoins"
+        app:layout_constraintEnd_toStartOf="@id/btnRestart"
+        app:layout_constraintTop_toTopOf="@id/tvCoins" />
+
+    <com.romanticstickers.love.stickers.wasticker.couple.custome_view.RopeGameView
+        android:id="@+id/gameView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="24dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvCoins" />
+
+    <!-- Level completed overlay -->
+    <FrameLayout
+        android:id="@+id/overlayWin"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#E6140C05"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <LinearLayout
+            android:id="@+id/winContent"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="🪢"
+                android:textSize="96sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:shadowColor="#FF8A4B00"
+                android:shadowDx="0"
+                android:shadowDy="6"
+                android:shadowRadius="1"
+                android:text="@string/rope_level_completed"
+                android:textColor="#FFFFD21F"
+                android:textSize="40sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvReward"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginTop="20dp"
+                android:background="@drawable/bg_rope_pill"
+                android:drawableStart="@drawable/ic_rope_coin"
+                android:drawablePadding="6dp"
+                android:gravity="center_vertical"
+                android:paddingStart="10dp"
+                android:paddingEnd="16dp"
+                android:textColor="#FF5A3A1A"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                tools:text="+30" />
+
+            <TextView
+                android:id="@+id/btnNext"
+                android:layout_width="220dp"
+                android:layout_height="64dp"
+                android:layout_marginTop="28dp"
+                android:background="@drawable/bg_rope_btn_green"
+                android:gravity="center"
+                android:paddingBottom="4dp"
+                android:text="@string/rope_next"
+                android:textColor="@android:color/white"
+                android:textSize="24sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <com.romanticstickers.love.stickers.wasticker.couple.custome_view.ConfettiView
+            android:id="@+id/confetti"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" />
+    </FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

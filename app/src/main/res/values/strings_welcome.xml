@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="wl_title_one_line" tools:ignore="MissingTranslation">One Line</string>
+    <string name="wl_title_draw_puzzle" tools:ignore="MissingTranslation">Draw Puzzle</string>
+    <string name="wl_continue" tools:ignore="MissingTranslation">Continue</string>
+    <string name="wl_welcome_back" tools:ignore="MissingTranslation">Welcome back</string>
+</resources>

@@ -38,28 +38,23 @@ class LanguageAdapter(
 
     inner class LanguageViewHolder(private var binding: ItemLanguageBinding) : RecyclerView.ViewHolder(binding.root) {
         fun bind(data: LanguageModel, position: Int) {
-            if (data.isExpand) {
-                binding.tvTitle.setTextColor(ContextCompat.getColor(binding.root.context, R.color.white))
-                binding.rlLayoutParent.setBackgroundResource(R.drawable.bg_select_language)
-
-                binding.imgDropdown.rotation = 90f
-                binding.recyclerView.visibility = View.VISIBLE
-                binding.imgDropdown.setColorFilter(
-                    ContextCompat.getColor(binding.imgDropdown.context, R.color.white)
-                )
-            } else {
-                binding.tvTitle.setTextColor(ContextCompat.getColor(binding.root.context, R.color.black))
-                binding.rlLayoutParent.setBackgroundResource(R.drawable.bg_unselect_language)
-
-                binding.imgDropdown.rotation = 0f
-                binding.recyclerView.visibility = View.GONE
-            }
+            val hasSub = data.listLanguageSubModel.isNotEmpty()
+            val selected = if (hasSub) data.isExpand else data.isCheck
+            binding.rlLayoutParent.setBackgroundResource(
+                if (selected) R.drawable.lg_bg_row_sel else R.drawable.lg_bg_row
+            )
+            binding.recyclerView.visibility = if (hasSub && data.isExpand) View.VISIBLE else View.GONE
+            binding.imgState.setImageResource(
+                when {
+                    hasSub && data.isExpand -> R.drawable.lg_st_collapse
+                    hasSub -> R.drawable.lg_st_expand
+                    data.isCheck -> R.drawable.lg_st_selected
+                    else -> R.drawable.lg_st_available
+                }
+            )
             data.image?.let { binding.imgAvatar.setImageResource(it) }
             binding.tvTitle.text = data.languageName
-            binding.rbLanguage.isChecked = data.isCheck
             if(data.listLanguageSubModel.isNotEmpty()){
-                binding.imgDropdown.isVisible = true
-                binding.rbLanguage.isVisible = false
                 languageSubAdapter = LanguageSubAdapter(data.listLanguageSubModel,
                     onClickSubLanguage = {
                         notifyItemChanged(findSelectedLanguageIndex())
@@ -69,9 +64,6 @@ class LanguageAdapter(
                     }
                 )
                 binding.recyclerView.adapter = languageSubAdapter
-            }else{
-                binding.imgDropdown.isVisible = false
-                binding.rbLanguage.isVisible = true
             }
 
             binding.root.tap {
@@ -97,9 +89,6 @@ class LanguageAdapter(
                     notifyItemChanged(position)
                     onClickSingleLanguage(data)
                 }
-            }
-            binding.rbLanguage.tap {
-                binding.root.performClick()
             }
         }
 

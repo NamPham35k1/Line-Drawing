@@ -4,6 +4,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.romanticstickers.love.stickers.wasticker.couple.ui.defaut_ui.language.model.LanguageSubModel
+import com.romanticstickers.love.stickers.wasticker.couple.R
 import com.romanticstickers.love.stickers.wasticker.couple.databinding.ItemLanguageSubBinding
 
 
@@ -37,15 +38,15 @@ class LanguageSubAdapter(
         fun bind(data: LanguageSubModel, position: Int) {
             binding.ivFlag.setImageResource(data.flag)
             binding.tvLanguage.text = data.languageName
-            binding.rbLanguage.isChecked = data.isCheck == true
             binding.root.setOnClickListener {
                 onClickSubLanguage.invoke(data)
                 notifyItemChanged(position)
             }
-            binding.rbLanguage.setOnClickListener {
-                onClickSubLanguage.invoke(data)
-            }
-            binding.rbLanguage.isChecked = data.isCheck
+            binding.rowSub.setBackgroundResource(if (data.isCheck) R.drawable.lg_bg_region_sel else 0)
+            binding.tvLanguage.setTextColor(if (data.isCheck) 0xFFFFF3B4.toInt() else 0xFFF3F7FF.toInt())
+            binding.imgState.setImageResource(
+                if (data.isCheck) R.drawable.lg_st_selected else R.drawable.lg_st_available
+            )
         }
     }
 

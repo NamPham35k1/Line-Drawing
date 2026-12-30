@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="st_settings_title" tools:ignore="MissingTranslation">Settings</string>
+    <string name="st_music" tools:ignore="MissingTranslation">Music</string>
+    <string name="st_sound" tools:ignore="MissingTranslation">Sound</string>
+    <string name="st_haptic" tools:ignore="MissingTranslation">Haptic</string>
+    <string name="st_line_style" tools:ignore="MissingTranslation">Line style</string>
+    <string name="st_language" tools:ignore="MissingTranslation">Language</string>
+    <string name="st_rate" tools:ignore="MissingTranslation">Rate</string>
+    <string name="st_share" tools:ignore="MissingTranslation">Share</string>
+    <string name="st_privacy" tools:ignore="MissingTranslation">Privacy Policy</string>
+    <string name="st_exit_title" tools:ignore="MissingTranslation">Taking a break?</string>
+    <string name="st_exit_sub" tools:ignore="MissingTranslation">Come back anytime for more fun!</string>
+    <string name="st_keep_playing" tools:ignore="MissingTranslation">Keep Playing</string>
+    <string name="st_exit" tools:ignore="MissingTranslation">Exit</string>
+    <string name="st_still_title" tools:ignore="MissingTranslation">Are you still there?</string>
+    <string name="st_yes" tools:ignore="MissingTranslation">Yes</string>
+</resources>

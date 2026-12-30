@@ -31,10 +31,8 @@ import com.romanticstickers.love.stickers.wasticker.couple.extention.visible
 import com.romanticstickers.love.stickers.wasticker.couple.rate.RatingDialog
 import com.romanticstickers.love.stickers.wasticker.couple.rate.SharePrefUtils
 import com.romanticstickers.love.stickers.wasticker.couple.ui.defaut_ui.language.LanguageStartActivity
-import com.romanticstickers.love.stickers.wasticker.couple.ui.defaut_ui.permission.PermissionActivity
-import com.romanticstickers.love.stickers.wasticker.couple.ui.feature.main.MainActivity
+import com.romanticstickers.love.stickers.wasticker.couple.ui.line_draw.LineDrawActivity
 import com.romanticstickers.love.stickers.wasticker.couple.utils.Constants
-import com.romanticstickers.love.stickers.wasticker.couple.utils.PermissionManager
 import com.romanticstickers.love.stickers.wasticker.couple.R
 import com.romanticstickers.love.stickers.wasticker.couple.ads.AdsHelper.loadAndShowInter
 import com.romanticstickers.love.stickers.wasticker.couple.databinding.ActivityTutorialBinding
@@ -117,9 +115,9 @@ class TutorialActivity : BaseActivity<CommonVM, ActivityTutorialBinding>() {
         mHelpGuid.add(
             IntroModel(
                 1,
-                R.drawable.img_intro_1,
-                getString(R.string.title_intro_1),
-                getString(R.string.content_intro_1)
+                R.drawable.ob_intro_1,
+                getString(R.string.ob_title_1),
+                getString(R.string.ob_content_1)
             )
         )
         if (Admob.getInstance().checkCondition(this, Constants.RemoteKeys.native_intro_full)
@@ -129,17 +127,17 @@ class TutorialActivity : BaseActivity<CommonVM, ActivityTutorialBinding>() {
         mHelpGuid.add(
             IntroModel(
                 2,
-                R.drawable.img_intro_2,
-                getString(R.string.title_intro_2),
-                getString(R.string.content_intro_2)
+                R.drawable.ob_intro_2,
+                getString(R.string.ob_title_2),
+                getString(R.string.ob_content_2)
             )
         )
         mHelpGuid.add(
             IntroModel(
                 3,
-                R.drawable.img_intro_3,
-                getString(R.string.title_intro_3),
-                getString(R.string.content_intro_3)
+                R.drawable.ob_intro_3,
+                getString(R.string.ob_title_3),
+                getString(R.string.ob_content_3)
             )
         )
 
@@ -150,9 +148,9 @@ class TutorialActivity : BaseActivity<CommonVM, ActivityTutorialBinding>() {
         mHelpGuid.add(
             IntroModel(
                 4,
-                R.drawable.img_intro_4,
-                getString(R.string.title_intro_4),
-                getString(R.string.content_intro_4)
+                R.drawable.ob_intro_4,
+                getString(R.string.ob_title_4),
+                getString(R.string.ob_content_4)
             )
         )
 
@@ -236,14 +234,12 @@ class TutorialActivity : BaseActivity<CommonVM, ActivityTutorialBinding>() {
     }
 
     private fun startNextAct() {
-        val openHome = sharePrefApp.isFirstOpenApp
-        if (!openHome || PermissionManager.PERMISSION_IN_APP.isEmpty()) {
-            showActivity(MainActivity::class.java, null)
-            finishAffinity()
-        } else {
-            showActivity(PermissionActivity::class.java, null)
-            finishAffinity()
-        }
+        // first launch:  Splash -> Language -> Intro -> Welcome -> (tutorial runs in the game) -> Home
+        // later launches: Splash -> Language -> Intro -> Home
+        val next = if (sharePrefApp.welcomeSeen) LineDrawActivity::class.java
+        else com.romanticstickers.love.stickers.wasticker.couple.ui.defaut_ui.welcome.WelcomeActivity::class.java
+        showActivity(next, null)
+        finishAffinity()
 
     }
 
@@ -251,7 +247,7 @@ class TutorialActivity : BaseActivity<CommonVM, ActivityTutorialBinding>() {
         binding.llCircle.removeAllViews()
         val indicators = arrayOfNulls<ImageView>(count)
         val margin = TypedValue.applyDimension(
-            TypedValue.COMPLEX_UNIT_DIP, 3f, resources.displayMetrics
+            TypedValue.COMPLEX_UNIT_DIP, 4f, resources.displayMetrics
         ).toInt()
         val params = LinearLayout.LayoutParams(
             ViewGroup.LayoutParams.WRAP_CONTENT,
@@ -261,7 +257,7 @@ class TutorialActivity : BaseActivity<CommonVM, ActivityTutorialBinding>() {
 
         for (i in 0 until count) {
             indicators[i] = ImageView(this).apply {
-                setImageDrawable(ContextCompat.getDrawable(context, R.drawable.ic_indi_unselect))
+                setImageDrawable(ContextCompat.getDrawable(context, R.drawable.ob_indi_unselect))
                 layoutParams = params
             }
             binding.llCircle.addView(indicators[i])
@@ -276,7 +272,7 @@ class TutorialActivity : BaseActivity<CommonVM, ActivityTutorialBinding>() {
             imageView.setImageDrawable(
                 ContextCompat.getDrawable(
                     this,
-                    if (i == index) R.drawable.ic_indi_select else R.drawable.ic_indi_unselect
+                    if (i == index) R.drawable.ob_indi_select else R.drawable.ob_indi_unselect
                 )
             )
         }

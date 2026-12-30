@@ -4,130 +4,123 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    >
+    android:background="#0A1233">
 
-
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/fg_world" />
 
     <LinearLayout
         android:id="@+id/rlContent"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
         android:orientation="vertical"
-        android:visibility="visible"
         app:layout_constraintBottom_toTopOf="@+id/rl_lg"
         app:layout_constraintTop_toTopOf="parent">
 
-        <androidx.constraintlayout.widget.ConstraintLayout
+        <ImageView
+            android:id="@+id/iv_back"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:importantForAccessibility="no"
+            android:visibility="gone" />
+
+        <FrameLayout
             android:id="@+id/toolbar_language"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:minHeight="?attr/actionBarSize"
-            android:paddingHorizontal="16dp"
-            android:paddingVertical="12dp">
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:layout_marginTop="28dp">
 
-            <ImageView
-                android:id="@+id/iv_back"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:src="@drawable/ic_arrow_left"
-                android:visibility="gone"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
+            <!-- Ribbon "Language": Figma art (shadows included) + dynamic gradient title -->
+            <FrameLayout
+                android:layout_width="162.3dp"
+                android:layout_height="54.7dp"
+                android:layout_marginStart="-1.8dp"
+                android:clipChildren="false"
+                android:clipToPadding="false">
 
-            <com.romanticstickers.love.stickers.wasticker.couple.custome_view.EllipsizeTextView
-                android:id="@+id/tvHeader"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_below="@+id/tvLanguage"
-                android:ellipsize="end"
-                android:gravity="center"
-                android:layout_marginTop="6dp"
-                android:maxLines="1"
-                android:paddingHorizontal="@dimen/_20sdp"
-                android:text="@string/please_select_language_to_continue"
-                android:textColor="@color/neutral_500"
-                android:textSize="14sp"
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitXY"
+                    android:src="@drawable/lg_x3_ribbon_blank" />
 
-                android:visibility="visible"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/tvLanguage" />
-
-            <TextView
-                android:id="@+id/tvLanguage"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_centerVertical="true"
-                android:layout_toEndOf="@+id/iv_back"
-                android:fontFamily="@font/poppins_semi_bold"
-
-                android:includeFontPadding="false"
-                android:text="@string/language"
-                android:textSize="20sp"
-                android:visibility="visible"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/iv_back"
-                app:layout_constraintTop_toTopOf="parent" />
+                <com.romanticstickers.love.stickers.wasticker.couple.custome_view.GradientTextView
+                    android:id="@+id/tvLanguage"
+                    android:layout_width="132.6dp"
+                    android:layout_height="43.5dp"
+                    android:layout_gravity="top|center_horizontal"
+                    android:layout_marginTop="1dp"
+                    android:fontFamily="@font/luckiest_guy_regular"
+                    android:gravity="center"
+                    android:includeFontPadding="false"
+                    android:maxLines="1"
+                    android:text="@string/language"
+                    android:textColor="#FFE55C"
+                    app:gtvStrokeWidth="2dp"
+                    android:textSize="20.7sp" />
+            </FrameLayout>
 
             <ImageView
                 android:id="@+id/iv_done"
-                android:layout_width="wrap_content"
+                android:layout_width="88dp"
                 android:layout_height="wrap_content"
+                android:layout_gravity="end|top"
+                android:layout_marginTop="1dp"
+                android:adjustViewBounds="true"
+                android:contentDescription="@string/lg_next"
                 android:onClick="ivDone"
-                android:paddingVertical="8dp"
-                android:scaleType="fitXY"
-                android:src="@drawable/ic_tick_off"
-                android:text="save"
-                android:textColor="@color/white"
-                android:textSize="14sp"
-                android:visibility="visible"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-        </androidx.constraintlayout.widget.ConstraintLayout>
+                android:src="@drawable/lg_x3_next"
+                android:visibility="gone" />
+        </FrameLayout>
 
-        <com.google.android.material.divider.MaterialDivider
+        <com.romanticstickers.love.stickers.wasticker.couple.custome_view.EllipsizeTextView
+            android:id="@+id/tvHeader"
             android:layout_width="match_parent"
-            android:layout_height="0.4dp"
-            app:dividerColor="@color/neutral_300" />
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="16dp"
+            android:layout_marginTop="16dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/nunito_bold"
+            android:gravity="start"
+            android:maxLines="1"
+            android:text="@string/please_select_language_to_continue"
+            android:textColor="#C9D6FF"
+            android:textSize="15sp" />
 
-        <RelativeLayout
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rcl_language"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_marginTop="16dp"
             android:layout_weight="1"
-            android:orientation="vertical">
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_alignParentTop="true"
-                android:layout_marginVertical="@dimen/_1sdp">
-
-                <androidx.recyclerview.widget.RecyclerView
-                    android:id="@+id/rcl_language"
-                    android:layout_width="match_parent"
-                    android:layout_height="fill_parent"
-                    android:layout_centerInParent="true"
-                    android:orientation="vertical"
-                    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-                    tools:listitem="@layout/item_language" />
-            </RelativeLayout>
-        </RelativeLayout>
+            android:clipToPadding="false"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingTop="12dp"
+            android:overScrollMode="never"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+            tools:listitem="@layout/item_language" />
 
     </LinearLayout>
+
     <RelativeLayout
         android:id="@+id/rl_lg"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:background="@color/bg_activity"
-        android:layout_alignParentBottom="true"
+        android:background="#141414"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
+
         <FrameLayout
             android:id="@+id/bannerSetting"
             android:layout_width="match_parent"
@@ -140,4 +133,5 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content" />
     </RelativeLayout>
+
 </androidx.constraintlayout.widget.ConstraintLayout>

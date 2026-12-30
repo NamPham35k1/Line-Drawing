@@ -1,132 +1,128 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:background="@drawable/bg_splash"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:background="#0A1030">
 
-
-<!--    <ImageView-->
-<!--        android:id="@+id/imgBackGround"-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="0dp"-->
-<!--        android:src="@drawable/bg_splash"-->
-<!--        android:scaleType="fitStart"-->
-<!--        app:layout_constraintDimensionRatio="360:800"-->
-<!--        android:fitsSystemWindows="false"-->
-<!--        app:layout_constraintEnd_toEndOf="parent"-->
-<!--        app:layout_constraintStart_toStartOf="parent"-->
-<!--        app:layout_constraintTop_toTopOf="parent" />-->
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/sp_x3_bg" />
 
     <androidx.constraintlayout.widget.Guideline
-        android:id="@+id/guideline"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:orientation="horizontal"
-        android:visibility="gone"
-        app:layout_constraintGuide_percent="0.53" />
-
-
-    <TextView
-        android:id="@+id/textView"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:autoSizeMaxTextSize="36sp"
-        android:autoSizeMinTextSize="20sp"
-        android:autoSizeStepGranularity="2sp"
-        android:fontFamily="@font/inter_24pt_semibold"
-        android:gravity="center"
-        android:layout_marginTop="16dp"
-        android:shadowColor="#7AEFFF66"
-        android:text="@string/app_name"
-        android:textSize="28sp"
-        android:visibility="visible"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/imgLogo" />
-
-
-    <androidx.cardview.widget.CardView
-        android:id="@+id/imgLogo"
+        android:id="@+id/glEmblemTop"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:visibility="visible"
-        app:cardBackgroundColor="@color/orange_main"
-        android:elevation="3dp"
-        app:cardCornerRadius="@dimen/_17sdp"
-        app:layout_constraintBottom_toTopOf="@+id/guideline"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="@+id/guideline">
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.3575" />
 
-        <androidx.cardview.widget.CardView
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:layout_margin="@dimen/_2sdp"
-            app:cardCornerRadius="@dimen/_17sdp">
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/glStart"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.1333" />
 
-            <RelativeLayout
-                android:layout_width="120dp"
-                android:layout_height="120dp">
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/glEnd"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.8735" />
 
-                <ImageView
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:scaleType="fitXY"
-                    android:src="@drawable/logo"
-                    />
-            </RelativeLayout>
-        </androidx.cardview.widget.CardView>
-    </androidx.cardview.widget.CardView>
+    <!-- Star fox / Emblem 264x235 -->
+    <ImageView
+        android:id="@+id/imgLogo"
+        android:layout_width="150dp"
+        android:layout_height="150dp"
+        android:contentDescription="@null"
+        android:scaleType="fitXY"
+        android:src="@drawable/sp_x3_emblem"
+        app:layout_constraintDimensionRatio="266.45:235"
+        app:layout_constraintEnd_toEndOf="@id/glEnd"
+        app:layout_constraintStart_toStartOf="@id/glStart"
+        app:layout_constraintTop_toTopOf="@id/glEmblemTop" />
 
+    <!-- Heading / App name 287x77: ribbon art from Figma, title text on top -->
+    <ImageView
+        android:id="@+id/imgTitle"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:layout_marginStart="-11.5dp"
+        android:layout_marginEnd="-11.5dp"
+        android:layout_marginTop="12dp"
+        android:contentDescription="@null"
+        android:scaleType="fitXY"
+        android:src="@drawable/sp_x3_title_blank"
+        app:layout_constraintDimensionRatio="872:247"
+        app:layout_constraintEnd_toEndOf="@id/glEnd"
+        app:layout_constraintStart_toStartOf="@id/glStart"
+        app:layout_constraintTop_toBottomOf="@id/imgLogo" />
+
+    <com.romanticstickers.love.stickers.wasticker.couple.custome_view.GradientTextView
+        android:id="@+id/textView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fontFamily="@font/luckiest_guy_regular"
+        android:gravity="center"
+        android:paddingBottom="4dp"
+        android:text="Line Drawing"
+        android:textColor="#FFFFDF4D"
+        app:gtvStrokeWidth="2.5dp"
+        android:textSize="28sp"
+        app:layout_constraintBottom_toBottomOf="@id/imgTitle"
+        app:layout_constraintEnd_toEndOf="@id/imgTitle"
+        app:layout_constraintStart_toStartOf="@id/imgTitle"
+        app:layout_constraintTop_toTopOf="@id/imgTitle" />
+
+    <!-- Loading & disclosure -->
     <LinearLayout
         android:id="@+id/layout_load_ads"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_alignParentBottom="true"
-        android:layout_centerHorizontal="true"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:paddingHorizontal="50dp"
-        android:visibility="visible"
+        android:paddingHorizontal="43dp"
+        android:paddingBottom="24dp"
         app:layout_constraintBottom_toTopOf="@+id/frAds"
-        app:layout_constraintLeft_toLeftOf="parent"
-        app:layout_constraintRight_toRightOf="parent">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
 
         <TextView
             android:id="@+id/tvPercent"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/_8sdp"
-            android:fontFamily="@font/inter_24pt_bold"
+            android:fontFamily="@font/nunito_black"
             android:gravity="center_horizontal"
+            android:shadowColor="#F2050622"
+            android:shadowDx="0"
+            android:shadowDy="2"
+            android:shadowRadius="3"
             android:text="@string/loading"
-            android:textSize="14sp" />
+            android:textColor="@android:color/white"
+            android:textSize="19sp" />
 
-        <com.google.android.material.progressindicator.LinearProgressIndicator
+        <ProgressBar
             android:id="@+id/progress_indicator"
+            style="?android:attr/progressBarStyleHorizontal"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginVertical="8dp"
+            android:layout_height="17dp"
+            android:layout_marginTop="9dp"
             android:max="100"
-            android:progressTint="@color/orange_main"
-            app:indicatorColor="@color/orange_main"
-            app:trackColor="#E5EFFF"
-            app:trackCornerRadius="@dimen/_3sdp"
-            app:trackThickness="@dimen/_4sdp" />
+            android:progressDrawable="@drawable/sp_progress" />
 
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginBottom="40dp"
-            android:fontFamily="@font/inter_24pt_bold"
+            android:layout_marginTop="13dp"
+            android:fontFamily="@font/nunito_bold"
             android:gravity="center_horizontal"
             android:text="@string/this_action_may_contain_advertising"
-            android:textSize="12sp" />
-
+            android:textColor="#FFF0F3FF"
+            android:textSize="14sp" />
     </LinearLayout>
 
     <FrameLayout

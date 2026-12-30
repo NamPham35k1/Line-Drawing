@@ -1,74 +1,62 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-
+    android:background="#0A1233"
     android:orientation="vertical">
 
-    <androidx.core.widget.NestedScrollView
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_weight="1"
-        android:layout_marginBottom="@dimen/_10sdp">
+        android:layout_weight="1">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop"
+            android:src="@drawable/fg_world" />
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="16dp"
-            android:gravity="center"
-            android:layout_marginTop="100dp"
-            android:orientation="vertical">
+            android:layout_height="match_parent"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingTop="79dp">
 
-            <androidx.appcompat.widget.AppCompatImageView
-                android:layout_width="match_parent"
+            <ImageView
+                android:layout_width="296dp"
                 android:layout_height="wrap_content"
-                android:layout_marginHorizontal="39dp"
-                android:layout_marginTop="40dp"
-                android:src="@drawable/img_wellcome"
-                android:adjustViewBounds="true" />
+                android:adjustViewBounds="true"
+                android:importantForAccessibility="no"
+                android:src="@drawable/wl_x3_einstein" />
 
-            <TextView
-                android:layout_width="match_parent"
+            <!-- Heading ribbon: Welcome back (Figma export) -->
+            <ImageView
+                android:layout_width="331.7dp"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/lato_bold"
-                android:gravity="center"
-                android:text="@string/welcome"
-                android:layout_marginTop="4dp"
-                android:textSize="28sp" />
+                android:layout_marginTop="30dp"
+                android:adjustViewBounds="true"
+                android:contentDescription="@string/wl_welcome_back"
+                android:src="@drawable/wl_x3_b_title" />
 
-<!--            <TextView-->
-<!--                android:layout_width="match_parent"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:fontFamily="@font/lato_regular"-->
-<!--                android:gravity="center"-->
-<!--                android:text="@string/thank_you_for_choosing_us"-->
-<!--                android:textSize="16sp" />-->
-
+            <ImageView
+                android:id="@+id/tv_start"
+                android:layout_width="280dp"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="30dp"
+                android:adjustViewBounds="true"
+                android:alpha="0.5"
+                android:contentDescription="@string/wl_continue"
+                android:enabled="false"
+                android:src="@drawable/wl_x3_b_btn" />
         </LinearLayout>
-    </androidx.core.widget.NestedScrollView>
-
-    <TextView
-        android:id="@+id/tv_start"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginHorizontal="32dp"
-        android:alpha="0.5"
-        android:enabled="false"
-        android:fontFamily="@font/lato_bold"
-        android:gravity="center"
-        android:text="@string/_continue"
-        android:textColor="@color/black"
-        android:textSize="16sp" />
+    </FrameLayout>
 
     <FrameLayout
         android:id="@+id/fr_ads"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="@dimen/_3sdp"
-        android:orientation="vertical">
-
-
-    </FrameLayout>
+        android:background="#141414" />
 </LinearLayout>

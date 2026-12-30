@@ -1,0 +1,562 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF050A24"
+    android:fitsSystemWindows="true">
+
+    <!-- header (Figma 1.05): level ribbon + three round jewels. Positions are the design's, minus the 37dp status bar -->
+    <ImageView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/g1_world"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintVertical_bias="0.0" />
+
+    <com.romanticstickers.love.stickers.wasticker.couple.custome_view.GradientTextView
+        android:id="@+id/tvLevel"
+        android:layout_width="171dp"
+        android:layout_height="58.3dp"
+        android:layout_marginStart="13.3dp"
+        android:layout_marginTop="-3dp"
+        android:background="@drawable/g1_ribbon"
+        android:clickable="true"
+        android:focusable="true"
+        android:fontFamily="@font/luckiest_guy_regular"
+        android:gravity="center"
+        android:maxLines="1"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="3dp"
+        android:textSize="28sp"
+        app:autoSizeMaxTextSize="28sp"
+        app:autoSizeMinTextSize="16sp"
+        app:autoSizeStepGranularity="1sp"
+        app:autoSizeTextType="uniform"
+        app:gtvBottom="#FFFFA21A"
+        app:gtvShadowColor="#FF22074A"
+        app:gtvShadowDy="2dp"
+        app:gtvStroke="#FF410C70"
+        app:gtvStrokeWidth="2dp"
+        app:gtvTop="#FFFFF3A0"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:text="Level 18" />
+
+    <ImageView
+        android:id="@+id/btnSettings"
+        android:layout_width="50dp"
+        android:layout_height="49dp"
+        android:layout_marginTop="1dp"
+        android:layout_marginEnd="14dp"
+        android:contentDescription="@string/line_settings"
+        android:scaleType="fitCenter"
+        android:src="@drawable/b3_settings"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/btnHelp"
+        android:layout_width="50dp"
+        android:layout_height="51dp"
+        android:layout_marginTop="1dp"
+        android:layout_marginEnd="5dp"
+        android:contentDescription="@string/line_help_desc"
+        android:scaleType="fitCenter"
+        android:src="@drawable/b3_help"
+        app:layout_constraintEnd_toStartOf="@id/btnSettings"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- Daily Challenge button (Figma 2.01); the level list opens from the level ribbon -->
+    <ImageView
+        android:id="@+id/btnDaily"
+        android:layout_width="50dp"
+        android:layout_height="49dp"
+        android:layout_marginTop="1dp"
+        android:layout_marginEnd="5dp"
+        android:contentDescription="@string/s2_daily"
+        android:scaleType="fitCenter"
+        android:src="@drawable/g1_daily"
+        app:layout_constraintEnd_toStartOf="@id/btnHelp"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- "New / Daily" badge: 12dp at (31, 0) of the 44dp jewel -->
+    <View
+        android:id="@+id/dailyDot"
+        android:layout_width="12dp"
+        android:layout_height="12dp"
+        android:layout_marginTop="2dp"
+        android:layout_marginEnd="4dp"
+        android:background="@drawable/s2_dot_red"
+        android:elevation="2dp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="@id/btnDaily"
+        app:layout_constraintTop_toTopOf="@id/btnDaily" />
+
+    <!-- Level & IQ bar: 328 x 70.4 at y = 98 (61 below the status bar) -->
+    <com.romanticstickers.love.stickers.wasticker.couple.custome_view.LineProgressView
+        android:id="@+id/progress"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="61dp"
+        android:layout_marginEnd="16dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <com.romanticstickers.love.stickers.wasticker.couple.custome_view.FireLineView
+        android:id="@+id/fireView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/btnHint"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/progress" />
+
+    <!-- bottom actions: Hint centred at x = 76, Skip at x = 284 of the 360dp frame -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.2111" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/gSkip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.7889" />
+
+    <ImageView
+        android:id="@+id/btnHint"
+        android:layout_width="72dp"
+        android:layout_height="70dp"
+        android:layout_marginBottom="-1dp"
+        android:contentDescription="@string/line_hint"
+        android:scaleType="fitCenter"
+        android:src="@drawable/img_hint"
+        android:translationX="3dp"
+        app:layout_constraintBottom_toTopOf="@id/tvHint"
+        app:layout_constraintEnd_toEndOf="@id/gHint"
+        app:layout_constraintStart_toStartOf="@id/gHint" />
+
+    <TextView
+        android:id="@+id/tvHint"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="24dp"
+        android:fontFamily="@font/nunito_black"
+        android:shadowColor="#EB0C123B"
+        android:shadowDy="1"
+        android:shadowRadius="2"
+        android:text="@string/line_hint"
+        android:textColor="#FFFFFFFF"
+        android:textSize="17sp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="@id/gHint"
+        app:layout_constraintStart_toStartOf="@id/gHint" />
+
+    <ImageView
+        android:id="@+id/btnSkip"
+        android:layout_width="72dp"
+        android:layout_height="70dp"
+        android:contentDescription="@string/line_skip"
+        android:scaleType="fitCenter"
+        android:src="@drawable/img_skip"
+        android:translationX="3dp"
+        app:layout_constraintBottom_toBottomOf="@id/btnHint"
+        app:layout_constraintEnd_toEndOf="@id/gSkip"
+        app:layout_constraintStart_toStartOf="@id/gSkip" />
+
+    <TextView
+        android:id="@+id/tvSkip"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="@font/nunito_black"
+        android:shadowColor="#EB0C123B"
+        android:shadowDy="1"
+        android:shadowRadius="2"
+        android:text="@string/line_skip"
+        android:textColor="#FFFFFFFF"
+        android:textSize="17sp"
+        app:layout_constraintBottom_toBottomOf="@id/tvHint"
+        app:layout_constraintEnd_toEndOf="@id/gSkip"
+        app:layout_constraintStart_toStartOf="@id/gSkip" />
+
+    <!-- first-launch tutorial -->
+    <ImageView
+        android:id="@+id/tvTutTitle"
+        android:layout_width="220dp"
+        android:layout_height="80dp"
+        android:layout_marginTop="110dp"
+        android:contentDescription="@string/line_tut_easy"
+        android:scaleType="fitCenter"
+        android:src="@drawable/b3_easy"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TextView
+        android:id="@+id/tvTutHint"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="32dp"
+        android:layout_marginTop="12dp"
+        android:layout_marginEnd="32dp"
+        android:fontFamily="@font/nunito_bold"
+        android:gravity="center"
+        android:shadowColor="#EB0C123B"
+        android:shadowDy="2"
+        android:shadowRadius="2"
+        android:text="@string/line_tut_text"
+        android:textColor="#FFFFFFFF"
+        android:textSize="14sp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvTutTitle" />
+
+    <ImageView
+        android:id="@+id/imgHand"
+        android:layout_width="96dp"
+        android:layout_height="102dp"
+        android:elevation="6dp"
+        android:importantForAccessibility="no"
+        android:src="@drawable/b3_hand"
+        android:visibility="gone"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <!-- feedback on the board -->
+    <ImageView
+        android:id="@+id/tvPerfect"
+        android:layout_width="240dp"
+        android:layout_height="74dp"
+        android:layout_marginTop="16dp"
+        android:contentDescription="@string/line_perfect"
+        android:elevation="4dp"
+        android:src="@drawable/b3_perfect"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/fireView" />
+
+    <View
+        android:id="@+id/failScrim"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:background="@drawable/bg_fail_scrim"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageView
+        android:id="@+id/failBadge"
+        android:layout_width="96dp"
+        android:layout_height="96dp"
+        android:elevation="8dp"
+        android:importantForAccessibility="no"
+        android:scaleType="fitCenter"
+        android:src="@drawable/img_fail"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="@id/fireView"
+        app:layout_constraintEnd_toEndOf="@id/fireView"
+        app:layout_constraintStart_toStartOf="@id/fireView"
+        app:layout_constraintTop_toTopOf="@id/fireView" />
+
+    <com.romanticstickers.love.stickers.wasticker.couple.custome_view.ConfettiBurstView
+        android:id="@+id/confetti"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clickable="false"
+        android:focusable="false" />
+
+    <!-- skip transition -->
+    <FrameLayout
+        android:id="@+id/overlaySkip"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#B3070C2E"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <!-- Figma "Transition to Level N": glow, jewel and twinkles are one 3x export; the level text is live -->
+        <FrameLayout
+            android:layout_width="250dp"
+            android:layout_height="162.7dp"
+            android:layout_gravity="center">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:importantForAccessibility="no"
+                android:src="@drawable/sk3_transition" />
+
+            <com.romanticstickers.love.stickers.wasticker.couple.custome_view.GradientTextView
+                android:id="@+id/tvSkipLevel"
+                android:layout_width="match_parent"
+                android:layout_height="48dp"
+                android:layout_marginTop="108dp"
+                android:fontFamily="@font/luckiest_guy_regular"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textColor="#FFFFFFFF"
+                android:textSize="36sp"
+                app:gtvBottom="#FFCFE0FF"
+                app:gtvShadowColor="#99350F7A"
+                app:gtvShadowDy="3dp"
+                app:gtvStroke="#FF6A2FC4"
+                app:gtvStrokeWidth="2dp"
+                app:gtvTop="#FFFFFFFF"
+                tools:text="Level 19" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <FrameLayout
+        android:id="@+id/overlayHow"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#B3000000"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <!-- Figma "Dialog / How to play" exported at 3x: 360 x 465 dp with its glow -->
+        <FrameLayout
+            android:layout_width="360dp"
+            android:layout_height="465dp"
+            android:layout_gravity="center">
+
+            <ImageView
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:contentDescription="@string/line_how_title"
+                android:src="@drawable/b3_how_dialog" />
+
+            <!-- live demo in the picture frame: the flame draws the envelope by itself, not touchable -->
+            <com.romanticstickers.love.stickers.wasticker.couple.custome_view.FireLineView
+                android:id="@+id/howShape"
+                android:layout_width="236dp"
+                android:layout_height="186dp"
+                android:layout_marginStart="62dp"
+                android:layout_marginTop="68dp"
+                android:importantForAccessibility="no" />
+
+            <ImageView
+                android:id="@+id/howHand"
+                android:layout_width="72dp"
+                android:layout_height="77dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/b3_hand"
+                android:visibility="invisible" />
+
+            <!-- "Got it" button of the artwork -->
+            <TextView
+                android:id="@+id/btnGotIt"
+                android:layout_width="216dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="72dp"
+                android:layout_marginTop="367dp"
+                android:contentDescription="@string/line_got_it" />
+        </FrameLayout>
+    </FrameLayout>
+
+    <!-- level complete -->
+    <FrameLayout
+        android:id="@+id/overlayComplete"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#E6050A28"
+        android:clickable="true"
+        android:focusable="true"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="match_parent"
+            android:layout_height="440dp"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:scaleType="fitCenter"
+            android:src="@drawable/fg_sunburst" />
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center_horizontal"
+            android:orientation="vertical">
+
+            <!-- crest 323 x 258 dp (3x export) with the star row redrawn for the real result -->
+            <FrameLayout
+                android:layout_width="323dp"
+                android:layout_height="258dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:contentDescription="@string/b3_level_complete"
+                    android:src="@drawable/b3_crest" />
+
+                <ImageView
+                    android:id="@+id/imgStars"
+                    android:layout_width="222dp"
+                    android:layout_height="84dp"
+                    android:layout_marginStart="51dp"
+                    android:layout_marginTop="168dp"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/b3_stars3" />
+            </FrameLayout>
+
+            <FrameLayout
+                android:layout_width="296dp"
+                android:layout_height="231dp"
+                android:layout_marginTop="-3dp">
+
+                <ImageView
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/b3_einstein_art" />
+
+                <TextView
+                    android:layout_width="200dp"
+                    android:layout_height="36dp"
+                    android:layout_gravity="top|center_horizontal"
+                    android:layout_marginTop="172dp"
+                    android:fontFamily="@font/luckiest_guy_regular"
+                    android:gravity="center"
+                    android:shadowColor="#FFFFF5AC"
+                    android:shadowDy="1"
+                    android:shadowRadius="1"
+                    android:text="@string/line_great_job"
+                    android:textColor="#FF7A200A"
+                    android:textSize="28sp" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvResultMsg"
+                android:layout_width="wrap_content"
+                android:layout_height="26dp"
+                android:layout_marginTop="2dp"
+                android:fontFamily="@font/nunito_bold"
+                android:gravity="center"
+                android:text="@string/b3_result_message"
+                android:textColor="#FFFFFFFF"
+                android:textSize="16sp" />
+
+            <LinearLayout
+                android:id="@+id/rowResultBtns"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="20dp"
+                android:gravity="top"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:id="@+id/btnRetry"
+                    android:layout_width="72dp"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <ImageView
+                        android:layout_width="66dp"
+                        android:layout_height="65dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/b3_retry" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="20dp"
+                        android:fontFamily="@font/nunito_bold"
+                        android:text="@string/line_retry"
+                        android:textColor="#FFFFFFFF"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <ImageView
+                    android:id="@+id/btnNext"
+                    android:layout_width="172dp"
+                    android:layout_height="61dp"
+                    android:layout_marginStart="10dp"
+                    android:contentDescription="@string/line_next"
+                    android:src="@drawable/b3_btn_next" />
+            </LinearLayout>
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- Figma "Notice / Complete Level 10" (3.01): shown when Daily is tapped before Level 10 is done; enamel bar (3x png, shadow bleed), seal, lock, two-tone message -->
+    <FrameLayout
+        android:id="@+id/cardDailyNotice"
+        android:layout_width="0dp"
+        android:layout_height="68dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="174dp"
+        android:elevation="12dp"
+        android:background="@drawable/dc3_notice_bg"
+        android:clipChildren="false"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="13dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/dc3_nt_seal" />
+
+        <ImageView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="19.5dp"
+            android:layout_marginTop="19.5dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/dc3_nt_lock" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="65dp"
+            android:layout_marginTop="13dp"
+            android:layout_marginEnd="10dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tvDailyNotice1"
+                android:layout_width="wrap_content"
+                android:layout_height="21dp"
+                android:fontFamily="@font/nunito_black"
+                android:includeFontPadding="false"
+                android:textColor="#FFFFFFFF"
+                android:textSize="15.5sp" />
+
+            <TextView
+                android:id="@+id/tvDailyNotice2"
+                android:layout_width="wrap_content"
+                android:layout_height="21dp"
+                android:fontFamily="@font/nunito_black"
+                android:includeFontPadding="false"
+                android:textColor="#FFFFDF69"
+                android:textSize="15.5sp" />
+        </LinearLayout>
+    </FrameLayout>
+</androidx.constraintlayout.widget.ConstraintLayout>

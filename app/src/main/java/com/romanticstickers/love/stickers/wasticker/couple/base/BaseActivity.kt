@@ -64,6 +64,7 @@ abstract class BaseActivity<VM : ViewModel, T : ViewBinding> : AppCompatActivity
         hideNavigationBar()
 
         super.onCreate(savedInstanceState)
+        if (::sharePrefApp.isInitialized) com.romanticstickers.love.stickers.wasticker.couple.audio.GameAudio.init(this, sharePrefApp)
         binding = getViewDataBinding()
         setContentView(binding.root)
         viewModel = ViewModelProvider(this, ViewModelFactory.Factory)[createViewModel()]
@@ -192,7 +193,7 @@ abstract class BaseActivity<VM : ViewModel, T : ViewBinding> : AppCompatActivity
 //        onBackPressedDispatcher.addCallback(this@BaseActivity, onBackPressedCallback)
 
         //rating, first open
-//        if (this is MainActivity) {
+//        if (this is LineDrawActivity) {
 //            sharePrefApp.increaseCountRatingAppear()
 //            if (sharePrefApp.isFirstOpenApp) sharePrefApp.isFirstOpenApp = false
 //        }

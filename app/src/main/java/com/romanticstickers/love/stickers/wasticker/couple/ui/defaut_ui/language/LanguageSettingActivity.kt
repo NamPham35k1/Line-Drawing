@@ -10,7 +10,7 @@ import com.romanticstickers.love.stickers.wasticker.couple.extention.logDebug
 import com.romanticstickers.love.stickers.wasticker.couple.ui.defaut_ui.language.adapter.LanguageAdapter
 import com.romanticstickers.love.stickers.wasticker.couple.ui.defaut_ui.language.model.LanguageModel
 import com.romanticstickers.love.stickers.wasticker.couple.ui.defaut_ui.language.model.LanguageSubModel
-import com.romanticstickers.love.stickers.wasticker.couple.ui.feature.main.MainActivity
+import com.romanticstickers.love.stickers.wasticker.couple.ui.line_draw.LineDrawActivity
 import com.romanticstickers.love.stickers.wasticker.couple.utils.DataProject
 import com.romanticstickers.love.stickers.wasticker.couple.utils.SystemUtil
 import com.romanticstickers.love.stickers.wasticker.couple.ads.AdsHelper
@@ -43,8 +43,7 @@ class LanguageSettingActivity : BaseActivity<LanguageViewModel, ActivityLanguage
         adapter = LanguageAdapter(
             setLanguageDefault(),
             onClickSubLanguage = {
-                binding.ivDone.alpha = 1f
-                binding.ivDone.isEnabled = true
+                binding.ivDone.visibility = View.VISIBLE
                 model = it
             },
             onClickDropDown = {
@@ -52,6 +51,7 @@ class LanguageSettingActivity : BaseActivity<LanguageViewModel, ActivityLanguage
             },
             onClickSingleLanguage = {
                 logDebug(message = "ChekClickLFO: onClickSingleLanguage: ${it.languageName}-${it.isoLanguage}")
+                binding.ivDone.visibility = View.VISIBLE
                 model = it
             }
         )
@@ -109,7 +109,7 @@ class LanguageSettingActivity : BaseActivity<LanguageViewModel, ActivityLanguage
     }
 
     private fun startNextAct() {
-        showActivity(MainActivity::class.java, null)
+        showActivity(LineDrawActivity::class.java, null)
         finishAffinity()
     }
 }

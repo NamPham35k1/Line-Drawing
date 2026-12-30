@@ -20,7 +20,6 @@ import android.widget.TextView
 import android.widget.Toast
 import androidx.core.content.ContextCompat
 import androidx.core.net.toUri
-import com.romanticstickers.love.stickers.wasticker.couple.utils.PermissionManager
 import com.romanticstickers.love.stickers.wasticker.couple.R
 
 fun Context.copyToClipboard(text: String, view: View) {
@@ -130,10 +129,6 @@ fun Context.openAppPermissionSettings() {
 
 fun Context.hasPermission(perm: String): Boolean = ContextCompat.checkSelfPermission(this, perm) == PackageManager.PERMISSION_GRANTED
 
-
-fun Context.checkPermissionGrant(): Boolean{
-   return PermissionManager.hasListPermission(PermissionManager.PERMISSION_IN_APP.toList(),this)
-}
 
 fun Context.getAppVersionName(): String {
     return packageManager.getPackageInfo(packageName, 0).versionName ?: "unknown"

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Figma "Dialog / Rate us" (4.02 / 4.03): 3x export (324 x 308 dp + shadow bleed) with the prompt and the stars removed; they are live views -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="360dp"
+    android:layout_height="340.67dp"
+    android:clipChildren="false"
+    android:clipToPadding="false">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/rt_title"
+        android:scaleType="fitXY"
+        android:src="@drawable/rt3_dialog" />
+
+    <View
+        android:id="@+id/btnClose"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:layout_marginStart="287dp"
+        android:layout_marginTop="42.8dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:contentDescription="@string/rt_close"
+        android:focusable="true" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="22dp"
+        android:layout_marginStart="34dp"
+        android:layout_marginTop="179.3dp"
+        android:layout_marginEnd="34dp"
+        android:fontFamily="@font/nunito_bold"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:text="@string/rt_prompt"
+        android:textColor="#FFF4F6FF"
+        android:textSize="16sp" />
+
+    <ImageView
+        android:id="@+id/star1"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_marginStart="51dp"
+        android:layout_marginTop="225.3dp"
+        android:contentDescription="@string/rt_star_fmt"
+        android:src="@drawable/rt3_star_off" />
+
+    <ImageView
+        android:id="@+id/star2"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_marginStart="103dp"
+        android:layout_marginTop="225.3dp"
+        android:contentDescription="@string/rt_star_fmt"
+        android:src="@drawable/rt3_star_off" />
+
+    <ImageView
+        android:id="@+id/star3"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_marginStart="155dp"
+        android:layout_marginTop="225.3dp"
+        android:contentDescription="@string/rt_star_fmt"
+        android:src="@drawable/rt3_star_off" />
+
+    <ImageView
+        android:id="@+id/star4"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_marginStart="207dp"
+        android:layout_marginTop="225.3dp"
+        android:contentDescription="@string/rt_star_fmt"
+        android:src="@drawable/rt3_star_off" />
+
+    <ImageView
+        android:id="@+id/star5"
+        android:layout_width="50dp"
+        android:layout_height="50dp"
+        android:layout_marginStart="259dp"
+        android:layout_marginTop="225.3dp"
+        android:contentDescription="@string/rt_star_fmt"
+        android:src="@drawable/rt3_star_off" />
+</FrameLayout>

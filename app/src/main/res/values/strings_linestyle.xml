@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ls_title_desc" tools:ignore="MissingTranslation">Line Style</string>
+</resources>

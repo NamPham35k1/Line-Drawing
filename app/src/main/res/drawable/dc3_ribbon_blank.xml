@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="45.67dp"
+        android:height="51.67dp"
+        android:left="-1.34dp"
+        android:top="7.08dp"
+        android:gravity="top|start"
+        android:drawable="@drawable/dc3_rb_fold1" />
+    <item
+        android:width="17.33dp"
+        android:height="21.67dp"
+        android:left="24.7dp"
+        android:top="33.54dp"
+        android:gravity="top|start"
+        android:drawable="@drawable/dc3_rb_under1" />
+    <item
+        android:width="45.67dp"
+        android:height="51.67dp"
+        android:left="202.73dp"
+        android:top="7.08dp"
+        android:gravity="top|start"
+        android:drawable="@drawable/dc3_rb_fold2" />
+    <item
+        android:width="17.33dp"
+        android:height="21.67dp"
+        android:left="205dp"
+        android:top="33.54dp"
+        android:gravity="top|start"
+        android:drawable="@drawable/dc3_rb_under2" />
+    <item
+        android:width="211.67dp"
+        android:height="53dp"
+        android:left="17.66dp"
+        android:top="-0.85dp"
+        android:gravity="top|start"
+        android:drawable="@drawable/dc3_rb_satin" />
+</layer-list>

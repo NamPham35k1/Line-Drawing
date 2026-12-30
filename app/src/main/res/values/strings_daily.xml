@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="dc_title" tools:ignore="MissingTranslation">Daily Challenge</string>
+    <string name="dc_day_title" tools:ignore="MissingTranslation">Day %1$d Challenge</string>
+    <string name="dc_day_fmt" tools:ignore="MissingTranslation">Day %1$d</string>
+    <string name="dc_completed" tools:ignore="MissingTranslation">Completed</string>
+    <string name="dc_locked" tools:ignore="MissingTranslation">Locked</string>
+    <string name="dc_missed" tools:ignore="MissingTranslation">Missed</string>
+    <string name="dc_play" tools:ignore="MissingTranslation">PLAY</string>
+    <string name="dc_notice_locked" tools:ignore="MissingTranslation">This challenge is locked.</string>
+    <string name="dc_notice_tomorrow" tools:ignore="MissingTranslation">Come back tomorrow!</string>
+    <string name="dc_notice_in_days" tools:ignore="MissingTranslation">Come back in %1$d days!</string>
+    <string name="dc_notice_need_l10_1" tools:ignore="MissingTranslation">Daily Challenge is locked.</string>
+    <string name="dc_notice_need_l10_2" tools:ignore="MissingTranslation">Complete Level 10 to unlock!</string>
+    <string name="dc_toast_wrong_day" tools:ignore="MissingTranslation">You can only play today\'s challenge</string>
+    <string name="dc_toast_done" tools:ignore="MissingTranslation">You already completed this challenge</string>
+    <string name="dc_toast_missed" tools:ignore="MissingTranslation">This day has passed</string>
+    <string name="dc_game_notice_1" tools:ignore="MissingTranslation">Want Daily Challenges?</string>
+    <string name="dc_game_notice_2" tools:ignore="MissingTranslation">Complete Level 10!</string>
+</resources>

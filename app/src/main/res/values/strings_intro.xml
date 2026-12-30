@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <string name="ob_title_1" tools:ignore="MissingTranslation">Draw With One Line</string>
+    <string name="ob_title_2" tools:ignore="MissingTranslation">Many Levels to Explore</string>
+    <string name="ob_title_3" tools:ignore="MissingTranslation">Enjoy Daily Challenges</string>
+    <string name="ob_title_4" tools:ignore="MissingTranslation">Play Your Way</string>
+    <string name="ob_content_1" tools:ignore="MissingTranslation">Trace each shape in one stroke without lifting your finger.</string>
+    <string name="ob_content_2" tools:ignore="MissingTranslation">Start with easy shapes and move on to harder ones later.</string>
+    <string name="ob_content_3" tools:ignore="MissingTranslation">Come back each day to find a new shape to draw.</string>
+    <string name="ob_content_4" tools:ignore="MissingTranslation">Take your time and use a hint when you need help.</string>
+</resources>

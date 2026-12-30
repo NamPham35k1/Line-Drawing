@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0A1030">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/fg_world" />
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop"
+        android:src="@drawable/wl_x3_sky" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:paddingTop="97dp">
+
+        <!-- Logo: One Line + ribbon Draw Puzzle (Figma export, shadows included) -->
+        <ImageView
+            android:layout_width="344dp"
+            android:layout_height="wrap_content"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/wl_title_one_line"
+            android:src="@drawable/wl_x3_logo" />
+
+        <!-- the envelope of the first tutorial, already drawn (Figma 1.01 shows the finished picture) -->
+        <com.romanticstickers.love.stickers.wasticker.couple.custome_view.FireLineView
+            android:id="@+id/welcomeShape"
+            android:layout_width="280.5dp"
+            android:layout_height="272dp"
+            android:layout_marginTop="20dp"
+            android:importantForAccessibility="no" />
+
+        <ImageView
+            android:id="@+id/tvContinue"
+            android:layout_width="217.3dp"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="36dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/wl_continue"
+            android:src="@drawable/wl_x3_continue" />
+    </LinearLayout>
+</FrameLayout>

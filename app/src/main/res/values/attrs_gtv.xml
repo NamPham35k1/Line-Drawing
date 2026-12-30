@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <declare-styleable name="GradientTextView">
+        <attr name="gtvTop" format="color" />
+        <attr name="gtvBottom" format="color" />
+        <attr name="gtvStroke" format="color" />
+        <attr name="gtvStrokeWidth" format="dimension" />
+        <attr name="gtvShadowColor" format="color" />
+        <attr name="gtvShadowDy" format="dimension" />
+    </declare-styleable>
+</resources>

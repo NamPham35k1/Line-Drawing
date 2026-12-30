@@ -1,0 +1,143 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF0B1742">
+
+    <ImageView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@null"
+        android:scaleType="centerCrop"
+        android:src="@drawable/fg_world" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipChildren="false"
+        android:fitsSystemWindows="true"
+        android:gravity="center_horizontal"
+        android:orientation="vertical">
+
+        <!-- Levels / Title: back jewel + purple ribbon "Levels" -->
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/line_select_title"
+                android:src="@drawable/lv_title" />
+
+            <View
+                android:id="@+id/icBack"
+                android:layout_width="60dp"
+                android:layout_height="58dp"
+                android:contentDescription="@string/line_back" />
+        </FrameLayout>
+
+        <!-- Levels / Resume: "Current level", N / total, CONTINUE -->
+        <FrameLayout
+            android:id="@+id/infoCard"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@null"
+                android:src="@drawable/lv_resume" />
+
+            <com.romanticstickers.love.stickers.wasticker.couple.custome_view.GradientTextView
+                android:id="@+id/tvProgress"
+                android:layout_width="132dp"
+                android:layout_height="40dp"
+                android:layout_marginStart="18dp"
+                android:layout_marginTop="38dp"
+                android:fontFamily="@font/luckiest_guy_regular"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textColor="#FFDF4D"
+                android:textSize="26dp"
+                app:gtvBottom="#FFFF9F19"
+                app:gtvShadowColor="#FF19103E"
+                app:gtvShadowDy="2dp"
+                app:gtvStrokeWidth="0dp"
+                app:gtvTop="#FFFFFCC4"
+                tools:ignore="SpUsage"
+                tools:text="18 / 300" />
+
+            <View
+                android:id="@+id/btnContinue"
+                android:layout_width="154dp"
+                android:layout_height="56dp"
+                android:layout_marginStart="163dp"
+                android:layout_marginTop="19dp"
+                android:contentDescription="@string/line_continue" />
+        </FrameLayout>
+
+        <!-- Level range: previous jewel, "Levels 13-24", next jewel -->
+        <FrameLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="11dp">
+
+            <ImageView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:contentDescription="@null"
+                android:src="@drawable/lv_range" />
+
+            <View
+                android:id="@+id/btnPrev"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:contentDescription="@null" />
+
+            <View
+                android:id="@+id/btnNextPage"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="end"
+                android:contentDescription="@null" />
+
+            <com.romanticstickers.love.stickers.wasticker.couple.custome_view.GradientTextView
+                android:id="@+id/tvRange"
+                android:layout_width="222dp"
+                android:layout_height="44dp"
+                android:layout_gravity="center_horizontal"
+                android:fontFamily="@font/luckiest_guy_regular"
+                android:gravity="center"
+                android:includeFontPadding="false"
+                android:maxLines="1"
+                android:textColor="#FFFFFFFF"
+                android:textSize="24dp"
+                app:gtvBottom="#FFB8EDFF"
+                app:gtvShadowColor="#FF100A47"
+                app:gtvShadowDy="2dp"
+                app:gtvStrokeWidth="0dp"
+                app:gtvTop="#FFFFFFFF"
+                tools:ignore="SpUsage"
+                tools:text="Levels 13-24" />
+        </FrameLayout>
+
+        <!-- Levels / Grid: 3 columns of 96 x 106 tiles, 19 apart -->
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/rvLevels"
+            android:layout_width="345dp"
+            android:layout_height="0dp"
+            android:layout_marginTop="-15dp"
+            android:layout_weight="1"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:overScrollMode="never"
+            android:paddingTop="26dp"
+            android:paddingBottom="16dp" />
+    </LinearLayout>
+</FrameLayout>

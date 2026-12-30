@@ -36,6 +36,7 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
+@dagger.hilt.android.AndroidEntryPoint
 class SplashActivity : BaseActivity<CommonVM, ActivitySplashBinding>() {
     private val TAG = "SplashActivity"
     private var jsonIdAdsDefault = ""

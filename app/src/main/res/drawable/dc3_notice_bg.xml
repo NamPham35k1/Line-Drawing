@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="346dp"
+        android:height="86dp"
+        android:left="-9dp"
+        android:top="-4dp"
+        android:gravity="top|start"
+        android:drawable="@drawable/dc3_nt_msg" />
+</layer-list>

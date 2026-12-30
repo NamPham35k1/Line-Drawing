@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:width="166dp"
+        android:height="187dp"
+        android:left="-5dp"
+        android:top="4dp"
+        android:gravity="top|start"
+        android:drawable="@drawable/dc3_dn_depth" />
+    <item
+        android:width="156dp"
+        android:height="177dp"
+        android:left="0dp"
+        android:top="0dp"
+        android:gravity="top|start"
+        android:drawable="@drawable/dc3_dn_surf" />
+    <item
+        android:width="146dp"
+        android:height="96dp"
+        android:left="5dp"
+        android:top="39dp"
+        android:gravity="top|start"
+        android:drawable="@drawable/dc3_dn_inlay" />
+    <item
+        android:width="132dp"
+        android:height="86dp"
+        android:left="12dp"
+        android:top="46dp"
+        android:gravity="top|start"
+        android:drawable="@drawable/dc3_dn_aura" />
+</layer-list>

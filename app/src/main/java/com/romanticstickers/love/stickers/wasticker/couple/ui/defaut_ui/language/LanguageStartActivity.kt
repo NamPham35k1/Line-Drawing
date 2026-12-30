@@ -78,7 +78,7 @@ class LanguageStartActivity : BaseActivity<LanguageViewModel, ActivityLanguageBi
             }
         }
 
-        binding.ivDone.setEnableState(false, R.drawable.ic_tick_off, R.drawable.ic_tick_on)
+        binding.ivDone.visibility = View.GONE
         binding.rclLanguage.adapter = adapter
         binding.ivBack.tap {
             onBackPressCustom()
@@ -153,8 +153,6 @@ class LanguageStartActivity : BaseActivity<LanguageViewModel, ActivityLanguageBi
             setLanguageDefault(),
             onClickSubLanguage = {
                 logDebug(message = "ChekClickLFO: onClickSubLanguage: ${it.languageName}-${it.isoLanguage} ")
-                binding.ivDone.alpha = 1f
-                binding.ivDone.isEnabled = true
                 EventTrackingHelper.logEvent(this, Constants.TrackingKeys.language_fo_choose)
                 if (!isChooseLanguage) {
                     if (countOpenSplash <= 10) {
@@ -165,7 +163,7 @@ class LanguageStartActivity : BaseActivity<LanguageViewModel, ActivityLanguageBi
                     }
                 }
                 isChooseLanguage = true
-                binding.ivDone.setEnableState(true, R.drawable.ic_tick_off, R.drawable.ic_tick_on)
+                binding.ivDone.visibility = View.VISIBLE
                 model = it
                 translate((model as LanguageSubModel).isoLanguage)
                 preloadANativeMainIntro()
@@ -180,7 +178,7 @@ class LanguageStartActivity : BaseActivity<LanguageViewModel, ActivityLanguageBi
             },
             onClickSingleLanguage = {
                 logDebug(message = "ChekClickLFO: onClickSingleLanguage: ${it.languageName}-${it.isoLanguage}")
-                binding.ivDone.setEnableState(true, R.drawable.ic_tick_off, R.drawable.ic_tick_on)
+                binding.ivDone.visibility = View.VISIBLE
                 model = it
                 translate((model as LanguageModel).isoLanguage)
                 nativeManager?.cancelAutoReloadNative()

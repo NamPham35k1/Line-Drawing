@@ -127,4 +127,35 @@
     <string name="rope_level_completed">LEVEL\nCOMPLETED</string>
     <string name="rope_next">Next</string>
     <string name="rope_level_fmt">Level %1$d</string>
+    <string name="line_level_fmt" tools:ignore="MissingTranslation">Level %1$d</string>
+    <string name="line_restart" tools:ignore="MissingTranslation">Restart</string>
+    <string name="line_hint" tools:ignore="MissingTranslation">Hint</string>
+    <string name="line_skip" tools:ignore="MissingTranslation">Skip</string>
+    <string name="line_levels" tools:ignore="MissingTranslation">Levels</string>
+    <string name="line_back" tools:ignore="MissingTranslation">Back</string>
+    <string name="line_select_title" tools:ignore="MissingTranslation">Levels</string>
+    <string name="line_hint_stuck" tools:ignore="MissingTranslation">Dead end! Drag back along the line, or lift your finger to start over.</string>
+    <string name="line_how_title" tools:ignore="MissingTranslation">How to play</string>
+    <string name="line_how_text" tools:ignore="MissingTranslation">Draw the picture in a single line without lifting your finger or overlapping lines.</string>
+    <string name="line_got_it" tools:ignore="MissingTranslation">Got it</string>
+    <string name="line_perfect" tools:ignore="MissingTranslation">Perfect</string>
+    <string name="line_complete_title" tools:ignore="MissingTranslation">Level Complete!</string>
+    <string name="line_great_job" tools:ignore="MissingTranslation">Great job!</string>
+    <string name="line_completed_shape" tools:ignore="MissingTranslation">You completed the shape!</string>
+    <string name="line_retry" tools:ignore="MissingTranslation">Retry</string>
+    <string name="line_next" tools:ignore="MissingTranslation">Next</string>
+    <string name="line_settings" tools:ignore="MissingTranslation">Settings</string>
+    <string name="line_vibration" tools:ignore="MissingTranslation">Haptic</string>
+    <string name="line_close" tools:ignore="MissingTranslation">Close</string>
+    <string name="line_current_level" tools:ignore="MissingTranslation">Current level</string>
+    <string name="line_continue" tools:ignore="MissingTranslation">Continue</string>
+    <string name="line_range_fmt" tools:ignore="MissingTranslation">Levels %1$d-%2$d</string>
+    <string name="line_style_title" tools:ignore="MissingTranslation">Line style</string>
+    <string name="line_help_desc" tools:ignore="MissingTranslation">How to play</string>
+    <string name="line_win_you" tools:ignore="MissingTranslation">You</string>
+    <string name="line_win_completed" tools:ignore="MissingTranslation">Completed</string>
+    <string name="line_win_the" tools:ignore="MissingTranslation">the</string>
+    <string name="line_win_shape" tools:ignore="MissingTranslation">Shape!</string>
+    <string name="line_tut_easy" tools:ignore="MissingTranslation">EASY</string>
+    <string name="line_tut_text" tools:ignore="MissingTranslation">Draw one line to complete it</string>
 </resources>
