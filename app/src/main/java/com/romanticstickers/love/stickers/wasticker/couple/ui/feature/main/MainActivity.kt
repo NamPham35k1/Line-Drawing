@@ -28,6 +28,12 @@ class MainActivity : BaseActivity<MainActivityVM, ActivityMainBinding>() {
     override fun getViewDataBinding(): ActivityMainBinding = ActivityMainBinding.inflate(layoutInflater)
 
     override fun initView() {
+        // TEMP: home now opens the rope game instead of the old sticker UI.
+        // Remove these lines (startActivity..return) to bring the sticker home back.
+        startActivity(Intent(this, com.romanticstickers.love.stickers.wasticker.couple.ui.rope_game.GameActivity::class.java))
+        finish()
+        if (true) return
+
         val navHostFragment =
             supportFragmentManager.findFragmentById(R.id.fragment_container) as NavHostFragment
         navController = navHostFragment.navController

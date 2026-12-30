@@ -69,6 +69,14 @@ class SharePrefApp @Inject constructor(
 
 
 
+    var ropeLevel: Int
+        get() = sharePref.getInt("ROPE_LEVEL", 1)
+        set(value) = sharePref.edit { putInt("ROPE_LEVEL", value) }
+
+    var ropeCoins: Int
+        get() = sharePref.getInt("ROPE_COINS", 0)
+        set(value) = sharePref.edit { putInt("ROPE_COINS", value) }
+
     var panelOpacity: Int
         get() = sharePref.getInt("PANEL_OPACITY", 80) // default 80%
         set(value) = sharePref.edit {

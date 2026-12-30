@@ -25,5 +25,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "APP84_Love_Stickers"
+rootProject.name = "Line_Drawing"
 include ':app'

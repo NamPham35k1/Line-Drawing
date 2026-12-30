@@ -122,4 +122,9 @@
     <string name="whatsapp_not_installed" tools:ignore="MissingTranslation">WhatsApp is not installed on this device</string>
     <string name="telegram_not_installed" tools:ignore="MissingTranslation">Telegram is not installed on this device</string>
     <string name="share_sticker" tools:ignore="MissingTranslation">Share Sticker</string>
+    <string name="rope_restart">Restart</string>
+    <string name="rope_undo">Undo</string>
+    <string name="rope_level_completed">LEVEL\nCOMPLETED</string>
+    <string name="rope_next">Next</string>
+    <string name="rope_level_fmt">Level %1$d</string>
 </resources>
